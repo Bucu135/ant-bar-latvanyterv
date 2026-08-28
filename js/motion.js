@@ -84,17 +84,6 @@
 
   /* Egyedi kurzor: KIVÉVE. A rendszerkurzor marad. */
 
-  /* ---- MÁGNESES GOMBOK ------------------------------------------------- */
-  var mags = document.querySelectorAll('.btn');
-  Array.prototype.forEach.call(mags, function (b) {
-    b.addEventListener('mousemove', function (e) {
-      var r = b.getBoundingClientRect();
-      var mx = e.clientX - (r.left + r.width / 2);
-      var my = e.clientY - (r.top + r.height / 2);
-      if (Math.hypot(mx, my) < 60) {
-        b.style.transform = 'translate(' + (mx * 0.28) + 'px,' + (my * 0.28) + 'px)';
-      }
-    });
-    b.addEventListener('mouseleave', function () { b.style.transform = ''; });
-  });
+  /* Mágneses gombok: KIVÉVE. A gomb nem mozdul a kurzor után — a hover
+     visszajelzés a CSS-ben lévő benyomódás (eltolás + rövidebb árnyék). */
 })();
