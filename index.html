@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANT BAR — Autonóm Neokonstruktivista Törekvés · Csíkszereda</title>
+<meta name="description" content="Művészeti hangyaboly Csíkszeredán. Hétköznap kávéház és teázó, hétvégén jazz, kocsmaszínház, lemezek és kiállítás. 250 négyzetméter, közös munkával.">
+<!-- Link-előnézet. FIGYELEM: deploy után az og:image-et ABSZOLÚT URL-re kell
+     cserélni (pl. https://antbar.ro/assets/og.jpg), különben több üzenetküldő
+     nem tölti be a kártyaképet. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:site_name" content="ANT BAR">
+<meta property="og:title" content="ANT BAR — Művészeti hangyaboly Csíkszeredán">
+<meta property="og:description" content="Nappal kávéház, este színpad. Jazz, kocsmaszínház, lemezek, bábelőadás és kiállítás — ugyanabban a 250 négyzetméterben.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ANT BAR — Művészeti hangyaboly, Csíkszereda">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ANT BAR — Művészeti hangyaboly Csíkszeredán">
+<meta name="twitter:description" content="Nappal kávéház, este színpad. Csíkszereda, 2021 óta.">
+<meta name="twitter:image" content="assets/og.jpg">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="assets/logo-hazard-triangle.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/motion.css">
+
+<!-- Hordozo beallitasa MEG a festes elott - igy nem villan fel a nappali ejszakai modban -->
+<script>
+(function(){try{
+  var s=localStorage.getItem("ant-hordozo"), h=new Date().getHours();
+  document.documentElement.classList.toggle("is-night", s ? s==="night" : (h>=18||h<7));
+}catch(e){}})();
+</script>
+
+</head>
+<body>
+
+<!-- ============================ LOADER ============================ -->
+<div class="loader">
+  <div class="loader__in">
+    <img class="loader__mark" src="assets/logo-hazard-triangle.jpg" alt="">
+    <div class="loader__word">ANT</div>
+    <div class="loader__bar"><i></i></div>
+  </div>
+</div>
+
+<!-- ============================ FEJLÉC ============================ -->
+<nav class="nav">
+  <a class="nav__brand" href="index.html">
+    <img src="assets/logo-hazard-triangle.jpg" alt="ANT BAR">
+    <span data-i18n="nav.brand">ANTderGROUND</span>
+  </a>
+  <div class="nav__right">
+    <ul class="nav__menu">
+      <li><a href="program.html" data-i18n="nav.program">Program</a></li>
+      <li><a href="#hely" data-i18n="nav.place">A hely</a></li>
+      <li><a href="#nyitva" data-i18n="nav.hours">Nyitvatartás</a></li>
+      <li><a href="#kapcsolat" data-i18n="nav.contact">Kapcsolat</a></li>
+    </ul>
+    <div class="swap" role="group" aria-label="Hordozó">
+      <button type="button" data-swap="day"   aria-pressed="true"  data-i18n="swap.day">Nappal</button>
+      <button type="button" data-swap="night" aria-pressed="false" data-i18n="swap.night">Éjjel</button>
+    </div>
+    <button class="nav__burger" type="button">Menü</button>
+  </div>
+</nav>
+
+<!-- ============================= HERO ============================= -->
+<header class="hero">
+  <div class="hero__photo">
+    <div class="shot shot--day"></div>
+    <div class="shot shot--night"></div>
+  </div>
+
+  <div class="hero__tape">
+    <div class="tape tape--tilt">
+      <div class="tape__run" data-dir="l">
+        <span>Autonóm Neokonstruktivista Törekvés</span><span>·</span>
+        <span>Csíkszereda</span><span>·</span>
+        <span>2021 óta</span><span>·</span>
+        <span>Autonóm Neokonstruktivista Törekvés</span><span>·</span>
+        <span>Csíkszereda</span><span>·</span>
+        <span>2021 óta</span><span>·</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__stamp">Nincs<br>megállás<br>· 2021 ·</div>
+
+  <div class="hero__body">
+    <div class="hero__state">
+      <span class="hero__bulb"></span>
+      <span class="hero__swapline">
+        <i data-i18n="hero.state.day">09:09 — nyitva, kávé és csend</i>
+        <i data-i18n="hero.state.night">22:13 — ma este szól</i>
+      </span>
+    </div>
+
+    <h1 class="display">
+      <span data-rise><span data-i18n="hero.h1a">Művészeti</span></span>
+      <span data-rise style="margin-top:.06em"><span><span class="hl" data-i18n="hero.h1b">hangyaboly</span></span></span>
+    </h1>
+
+    <div class="hero__lead">
+      <p class="day" data-i18n="hero.lead.day">Kétszázötven négyzetméter, közös munkával összerakva. Délelőtt kávé, tea, és egy tér, ami csak a tiéd. A színpad ott áll a sarokban — de még alszik.</p>
+      <p class="night" data-i18n="hero.lead.night">Jazz, kocsmaszínház, lemezek, bábelőadás, kiállítás. Ugyanaz a kétszázötven négyzetméter — csak most felkapcsolták rajta a fényt.</p>
+    </div>
+
+    <div class="hero__cta">
+      <a class="btn" href="program.html" data-i18n="hero.cta1">Mi történik nálunk →</a>
+      <a class="btn btn--ghost" href="#hely" data-i18n="hero.cta2">Mi ez a hely?</a>
+    </div>
+  </div>
+
+  <div class="ticker">
+    <div class="ticker__in">
+      <div class="ticker__cell">
+        <div class="ticker__k" data-i18n="tick.now">Most</div>
+        <div class="ticker__v"><i data-i18n="tick.now.day">Kávéház</i><i><em data-i18n="tick.now.night">Színpad</em></i></div>
+      </div>
+      <div class="ticker__cell">
+        <div class="ticker__k" data-i18n="tick.open">Nyitás</div>
+        <div class="ticker__v"><i><em>09:09</em></i><i><em>12:13</em></i></div>
+      </div>
+      <div class="ticker__cell">
+        <div class="ticker__k" data-i18n="tick.close">Zárás</div>
+        <div class="ticker__v"><i>10:22</i><i><em>00:00</em></i></div>
+      </div>
+      <div class="ticker__cell">
+        <div class="ticker__k" data-i18n="tick.size">Alapterület</div>
+        <div class="ticker__v"><i>250 m²</i><i>250 m²</i></div>
+      </div>
+      <div class="ticker__cell">
+        <div class="ticker__k" data-i18n="tick.since">Azóta</div>
+        <div class="ticker__v"><i>2021</i><i>2021</i></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================ A NÉV ============================= -->
+<section class="sec" id="nev">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <div class="sec__idx" data-i18n="sec.name.idx">01 — A név</div>
+        <h2 class="display" style="margin-top:20px" data-reveal data-i18n="sec.name.h2">Három betű,<br>két jelentés</h2>
+      </div>
+      <p class="lead" data-reveal data-i18n="sec.name.lead">Angolul <b>ant</b> annyit tesz: hangya. Magyarul viszont betűszó — és pont azt mondja el, hogy mi ez a hely.</p>
+    </div>
+
+    <div class="name" data-stagger>
+      <div class="name__row">
+        <div class="name__letter">A</div>
+        <div>
+          <div class="name__word" data-i18n="name.a">Autonóm</div>
+          <p class="name__gloss" data-i18n="name.a.gloss">Nem tartozunk senkihez. Amit itt látsz, azt önkéntesek rakták össze, a saját szabályaink szerint.</p>
+        </div>
+      </div>
+      <div class="name__row">
+        <div class="name__letter">N</div>
+        <div>
+          <div class="name__word" data-i18n="name.n">Neokonstruktivista</div>
+          <p class="name__gloss" data-i18n="name.n.gloss">Építünk. Falat, színpadot, közösséget, műhelyt. Ami hiányzik, azt megcsináljuk magunknak.</p>
+        </div>
+      </div>
+      <div class="name__row">
+        <div class="name__letter">T</div>
+        <div>
+          <div class="name__word" data-i18n="name.t">Törekvés</div>
+          <p class="name__gloss" data-i18n="name.t.gloss">Nem „egyesület", nem „projekt". Törekvés — mert nincs megállás, és mindig van hova fejlődni.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tape tape--tilt-r" aria-hidden="true">
+  <div class="tape__run" data-dir="r">
+    <span>Kávé · Jazz · Kocsmaszínház · Lemezek · Bábszínház · Kiállítás</span><span>·</span>
+    <span>Kávé · Jazz · Kocsmaszínház · Lemezek · Bábszínház · Kiállítás</span><span>·</span>
+  </div>
+</div>
+
+<!-- =========================== A HELY ============================= -->
+<section class="sec" id="hely">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <div class="sec__idx" data-i18n="sec.place.idx">02 — A hely</div>
+        <h2 class="display" style="margin-top:20px" data-reveal data-i18n="sec.place.h2">Egy hangyaboly<br>Csíkszereda<br>közepén</h2>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div data-reveal>
+        <p data-i18n="place.p1">Hárman kezdték: egy termékdizájner, egy színész és egy veterán-autó restaurátor. Nem vendéglátós tapasztalattal, hanem azzal a meggyőződéssel, hogy Csíkszeredának kell egy hely, ahol el lehet férni.</p>
+        <p data-i18n="place.p2">A tér nem készen érkezett. Önkéntesek hordták össze, festették, szerelték — a tervezéstől a programszervezésig. Ezért is működik másképp, mint egy klasszikus kocsma: itt mindenki hozzátesz valamit.</p>
+      </div>
+      <div data-reveal>
+        <p data-i18n="place.p3">Hétköznap kávéház és teázó. Leülhetsz dolgozni, olvasni, beszélgetni — a színpad ilyenkor csak egy üres sarok.</p>
+        <p data-i18n="place.p4">Hétvégén viszont felkapcsolják rajta a fényt. Havonta jazz, közben kocsmaszínház, elektronikus estek, bábelőadás és váltakozó kiállítások. Ugyanaz a terem, két teljesen más este.</p>
+      </div>
+    </div>
+
+    <div class="stats" data-stagger>
+      <div class="stats__cell">
+        <div class="stats__v"><span data-count data-reveal><span data-to="250">250</span></span> <small>m²</small></div>
+        <div class="stats__k" data-i18n="stat.size">Közös munkával épült tér</div>
+      </div>
+      <div class="stats__cell">
+        <div class="stats__v">2021</div>
+        <div class="stats__k" data-i18n="stat.since">Azóta vagyunk</div>
+      </div>
+      <div class="stats__cell">
+        <div class="stats__v">3</div>
+        <div class="stats__k" data-i18n="stat.founders">Alapító, nulla vendéglátós múlttal</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= NAPPAL ↔ ÉJJEL ========================= -->
+<section class="sec" id="duo">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <div class="sec__idx" data-i18n="sec.duo.idx">03 — Két este</div>
+        <h2 class="display" style="margin-top:20px" data-reveal data-i18n="sec.duo.h2">Ugyanaz a terem,<br>kétszer</h2>
+      </div>
+      <p class="lead" data-reveal data-i18n="sec.duo.lead">Nem két helyről van szó. Egyről, ami napszaktól függően teljesen mást csinál.</p>
+    </div>
+
+    <div class="duo" data-paste>
+      <div class="duo__pane">
+        <div class="duo__shot" style="background-image:url('assets/triptych-coffee-cocktails.jpg')"></div>
+        <div class="duo__scrim"></div>
+        <div class="duo__c">
+          <div class="duo__time num">09:09</div>
+          <div class="duo__t" data-i18n="duo.day.t">Kávé és csend</div>
+          <p class="duo__d" data-i18n="duo.day.d">Reggel a pult mögött még csak a kávégép dolgozik. Leülsz, kibontod a laptopot, és senki nem fog sietésre biztatni.</p>
+        </div>
+      </div>
+      <div class="duo__pane">
+        <div class="duo__shot" style="background-image:url('assets/gig-purple-brick.jpg')"></div>
+        <div class="duo__scrim"></div>
+        <div class="duo__c">
+          <div class="duo__time num">22:13</div>
+          <div class="duo__t" data-i18n="duo.night.t">Szól a terem</div>
+          <p class="duo__d" data-i18n="duo.night.d">Este ugyanaz a sarok színpad lesz. Téglaboltív, egy diszkógömb, és annyi ember, amennyi befér.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================== ARCHÍVUM ============================ -->
+<section class="sec" id="program">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <div class="sec__idx" data-i18n="sec.evt.idx">04 — Ez történt nálunk</div>
+        <h2 class="display" style="margin-top:20px" data-reveal data-i18n="sec.evt.h2">Akik már<br>álltak itt</h2>
+      </div>
+      <a class="btn" href="program.html" data-i18n="sec.evt.cta">Teljes program →</a>
+    </div>
+
+    <div class="evt" data-stagger>
+      <div class="evt__row">
+        <div class="evt__date num">2025.12.21</div>
+        <div class="evt__name">Punnany Massif</div>
+        <div class="evt__kind" data-i18n="kind.concert">Koncert</div>
+        <div class="evt__tag" data-i18n="tag.full">Telt ház</div>
+      </div>
+      <div class="evt__row">
+        <div class="evt__date num">2024.05</div>
+        <div class="evt__name">UNSCENE</div>
+        <div class="evt__kind" data-i18n="kind.fest">Művészeti egyetemek fesztiválja</div>
+        <div class="evt__tag" data-i18n="tag.host">Helyszín</div>
+      </div>
+      <div class="evt__row">
+        <div class="evt__date num">2023.02.10</div>
+        <div class="evt__name">Álljunk meg!</div>
+        <div class="evt__kind" data-i18n="kind.concert2">Koncert · indie</div>
+        <div class="evt__tag">21:20</div>
+      </div>
+      <div class="evt__row">
+        <div class="evt__date num">—</div>
+        <div class="evt__name">Garaczi László: Ovibrader</div>
+        <div class="evt__kind" data-i18n="kind.theatre">Kocsmaszínház</div>
+        <div class="evt__tag" data-i18n="tag.theatre">Színház</div>
+      </div>
+      <div class="evt__row">
+        <div class="evt__date num">—</div>
+        <div class="evt__name">4S Street</div>
+        <div class="evt__kind" data-i18n="kind.concert">Koncert</div>
+        <div class="evt__tag" data-i18n="tag.host">Helyszín</div>
+      </div>
+      <div class="evt__row">
+        <div class="evt__date num" data-i18n="evt.monthly">havonta</div>
+        <div class="evt__name">Csíki Jazz</div>
+        <div class="evt__kind" data-i18n="kind.jazz">Jazz-est</div>
+        <div class="evt__tag" data-i18n="tag.series">Sorozat</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================== GALÉRIA ============================ -->
+<section class="sec" id="galeria">
+  <div class="wrap">
+    <div class="gal" data-stagger>
+      <figure class="g1"><img src="assets/concert-vault-discoball.jpg" alt="Koncert a téglaboltíves teremben"><figcaption data-i18n="gal.1">A nagyterem, tele</figcaption></figure>
+      <figure class="g2"><img src="assets/bar-shelf-ant-figurine.jpg" alt="Bárpolc, a polcon egy hangya-figurával"><figcaption data-i18n="gal.2">A polcon ül egy hangya</figcaption></figure>
+      <figure class="g3"><img src="assets/flaming-shots.jpg" alt="Csapos égő feleseket gyújt"><figcaption data-i18n="gal.3">Éjfél felé</figcaption></figure>
+      <figure class="g4"><img src="assets/stage-guitars-umbrellas.jpg" alt="Két gitáros a színpadon, esernyő-lámpák alatt"><figcaption data-i18n="gal.4">Színpad, esernyőkkel</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= NYITVATARTÁS ========================= -->
+<section class="sec" id="nyitva">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <div class="sec__idx" data-i18n="sec.hours.idx">05 — Nyitvatartás</div>
+        <h2 class="display" style="margin-top:20px" data-reveal data-i18n="sec.hours.h2">Nálunk<br>a percek is<br>számítanak</h2>
+      </div>
+    </div>
+
+    <div class="hours">
+      <div class="hours__list" data-stagger>
+        <div class="hours__row" data-day="1,2,3,4">
+          <div class="hours__d" data-i18n="day.monthu">Hétfő — Csütörtök</div>
+          <div class="hours__h num">09:09 — 10:22</div>
+        </div>
+        <div class="hours__row" data-day="5">
+          <div class="hours__d" data-i18n="day.fri">Péntek</div>
+          <div class="hours__h num">09:09 — 00:00</div>
+        </div>
+        <div class="hours__row" data-day="6">
+          <div class="hours__d" data-i18n="day.sat">Szombat</div>
+          <div class="hours__h num">12:13 — 00:00</div>
+        </div>
+        <div class="hours__row" data-day="0">
+          <div class="hours__d" data-i18n="day.sun">Vasárnap</div>
+          <div class="hours__h num">14:15 — 00:00</div>
+        </div>
+      </div>
+      <div data-reveal>
+        <p class="lead" data-i18n="hours.p">Nem elgépelés. Nálunk kilenc óra kilenckor nyitunk, szombaton tizenkettő tizenháromkor, vasárnap kettő tizenötkor. Aki egyszer észreveszi, az nem felejti el.</p>
+        <p class="hours__note" data-i18n="hours.note">Koncert- és színházi estéken a zárás a program végéhez igazodik.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================== KAPCSOLAT =========================== -->
+<section class="sec" id="kapcsolat">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <div class="sec__idx" data-i18n="sec.contact.idx">06 — Kapcsolat</div>
+        <h2 class="display" style="margin-top:20px" data-reveal data-i18n="sec.contact.h2">Írj, gyere,<br>lépj fel nálunk</h2>
+      </div>
+      <p class="lead" data-reveal data-i18n="sec.contact.lead">Zenekar vagy, kiállítanál, vagy csak egy asztalt szeretnél péntekre? Ugyanez a cím.</p>
+    </div>
+
+    <div class="contact">
+      <form data-demo data-reveal>
+        <label class="field"><span data-i18n="form.name">Neved</span><input type="text" name="nev" required></label>
+        <label class="field"><span data-i18n="form.mail">E-mail</span><input type="email" name="email" required></label>
+        <label class="field"><span data-i18n="form.msg">Miről lenne szó?</span><textarea name="uzenet" required></textarea></label>
+        <button class="btn" type="submit" data-i18n="form.send">Küldés →</button>
+        <p data-formmsg style="margin-top:16px;color:var(--y);font-size:14px"></p>
+      </form>
+
+      <div data-reveal>
+        <div class="contact__meta">
+          <div class="contact__row">
+            <div class="contact__k" data-i18n="c.where">Hol</div>
+            <div class="contact__v" data-i18n="c.where.v">Csíkszereda, Hargita megye</div>
+          </div>
+          <div class="contact__row">
+            <div class="contact__k" data-i18n="c.phone">Telefon</div>
+            <div class="contact__v"><a href="tel:+40752853503">+40 752 853 503</a></div>
+          </div>
+          <div class="contact__row">
+            <div class="contact__k" data-i18n="c.mail">E-mail</div>
+            <div class="contact__v"><a href="mailto:ant.magtar@gmail.com">ant.magtar@gmail.com</a></div>
+          </div>
+          <div class="contact__row">
+            <div class="contact__k" data-i18n="c.social">Közösség</div>
+            <div class="contact__v">
+              <a href="https://www.facebook.com/antdergroundantbar" target="_blank" rel="noopener">Facebook</a> ·
+              <a href="https://www.instagram.com/antdergroundantbar/" target="_blank" rel="noopener">Instagram</a>
+            </div>
+          </div>
+        </div>
+        <div class="map">
+          <iframe title="ANT BAR térkép" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                  src="https://maps.google.com/maps?q=46.3610137,25.803278&z=16&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================ LÁBLÉC ============================ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <img src="assets/logo-hazard-triangle.jpg" alt="ANT BAR">
+        <div>
+          <div class="foot__name">ANTderGROUND</div>
+          <div class="foot__sub" data-i18n="foot.sub">Autonóm Neokonstruktivista Törekvés</div>
+        </div>
+      </div>
+      <ul class="foot__links">
+        <li><a href="program.html" data-i18n="nav.program">Program</a></li>
+        <li><a href="#hely" data-i18n="nav.place">A hely</a></li>
+        <li><a href="#nyitva" data-i18n="nav.hours">Nyitvatartás</a></li>
+        <li><a href="#kapcsolat" data-i18n="nav.contact">Kapcsolat</a></li>
+      </ul>
+    </div>
+    <div class="foot__bottom">
+      <div>© 2021—2026 ANTderGROUND ANT BAR · Csíkszereda</div>
+      <div data-i18n="foot.made">Nincs megállás</div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/loader.js"></script>
+<script src="js/site.js"></script>
+<script src="js/motion.js"></script>
+</body>
+</html>

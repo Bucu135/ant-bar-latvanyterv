@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program — ANT BAR · Csíkszereda</title>
+<meta name="description" content="Jazz, kocsmaszínház, elektronikus estek, bábelőadás és kiállítás Csíkszeredán, az ANT BAR-ban.">
+<!-- Link-előnézet. Deploy után az og:image ABSZOLÚT URL-re cserélendő. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:site_name" content="ANT BAR">
+<meta property="og:title" content="Program — ANT BAR, Csíkszereda">
+<meta property="og:description" content="Jazz, kocsmaszínház, elektronikus estek, bábelőadás, kiállítás és karaoke. Hatféle este ugyanabban a teremben.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ANT BAR — Művészeti hangyaboly, Csíkszereda">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Program — ANT BAR, Csíkszereda">
+<meta name="twitter:description" content="Hatféle este ugyanabban a teremben.">
+<meta name="twitter:image" content="assets/og.jpg">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="assets/logo-hazard-triangle.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/motion.css">
+
+<!-- Hordozo beallitasa MEG a festes elott - igy nem villan fel a nappali ejszakai modban -->
+<script>
+(function(){try{
+  var s=localStorage.getItem("ant-hordozo"), h=new Date().getHours();
+  document.documentElement.classList.toggle("is-night", s ? s==="night" : (h>=18||h<7));
+}catch(e){}})();
+</script>
+
+</head>
+<body>
+
+<div class="loader">
+  <div class="loader__in">
+    <img class="loader__mark" src="assets/logo-hazard-triangle.jpg" alt="">
+    <div class="loader__word">ANT</div>
+    <div class="loader__bar"><i></i></div>
+  </div>
+</div>
+
+<nav class="nav">
+  <a class="nav__brand" href="index.html">
+    <img src="assets/logo-hazard-triangle.jpg" alt="ANT BAR">
+    <span data-i18n="nav.brand">ANTderGROUND</span>
+  </a>
+  <div class="nav__right">
+    <ul class="nav__menu">
+      <li><a href="program.html" aria-current="page" data-i18n="nav.program">Program</a></li>
+      <li><a href="index.html#hely" data-i18n="nav.place">A hely</a></li>
+      <li><a href="index.html#nyitva" data-i18n="nav.hours">Nyitvatartás</a></li>
+      <li><a href="index.html#kapcsolat" data-i18n="nav.contact">Kapcsolat</a></li>
+    </ul>
+    <div class="swap" role="group" aria-label="Hordozó">
+      <button type="button" data-swap="day"   aria-pressed="true"  data-i18n="swap.day">Nappal</button>
+      <button type="button" data-swap="night" aria-pressed="false" data-i18n="swap.night">Éjjel</button>
+    </div>
+    <button class="nav__burger" type="button">Menü</button>
+  </div>
+</nav>
+
+<!-- ========================= OLDAL-FEJLÉC ========================= -->
+<header class="phead">
+  <div class="phead__photo">
+    <div class="shot" style="background-image:url('assets/stage-guitars-umbrellas.jpg')"></div>
+  </div>
+  <div class="wrap phead__in">
+    <div class="sec__idx" data-i18n="p.idx">Program</div>
+    <h1 class="display" style="margin-top:22px">
+      <span data-rise><span data-i18n="p.h1a">Ami nálunk</span></span>
+      <span data-rise style="margin-top:.06em"><span><span class="hl" data-i18n="p.h1b">történni szokott</span></span></span>
+    </h1>
+    <p class="lead" style="margin-top:30px" data-reveal data-i18n="p.lead">Hétköznap kávéház vagyunk. Hétvégén viszont ugyanez a terem színpaddá alakul — havonta jazz, közben színház, lemezek, bábelőadás és kiállítás.</p>
+  </div>
+</header>
+
+<div class="tape tape--tilt" aria-hidden="true">
+  <div class="tape__run" data-dir="l">
+    <span>Jazz · Kocsmaszínház · Elektronikus est · Bábszínház · Kiállítás · Karaoke</span><span>·</span>
+    <span>Jazz · Kocsmaszínház · Elektronikus est · Bábszínház · Kiállítás · Karaoke</span><span>·</span>
+  </div>
+</div>
+
+<main>
+
+<!-- ====================== MŰFAJOK / MI VAN ======================== -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <div class="sec__idx" data-i18n="p.kinds.idx">01 — Műfajok</div>
+        <h2 class="display" style="margin-top:20px" data-reveal data-i18n="p.kinds.h2">Hatféle este</h2>
+      </div>
+    </div>
+
+    <div class="partners" data-stagger>
+      <div><span data-i18n="p.k1.k">Havonta</span><b data-i18n="p.k1.t">Jazz</b><br><span style="letter-spacing:0;text-transform:none;font-size:13.5px;color:var(--ink-soft)" data-i18n="p.k1.d">Élő jazz, rendszeres esténk. A csíkszeredai jazzfesztiválnak is állandó partnere vagyunk.</span></div>
+      <div><span data-i18n="p.k2.k">Alkalmanként</span><b data-i18n="p.k2.t">Kocsmaszínház</b><br><span style="letter-spacing:0;text-transform:none;font-size:13.5px;color:var(--ink-soft)" data-i18n="p.k2.d">Kortárs darabok két méterre tőled. Játszottunk már Garaczi Lászlót is.</span></div>
+      <div><span data-i18n="p.k3.k">Hétvégén</span><b data-i18n="p.k3.t">Elektronikus est</b><br><span style="letter-spacing:0;text-transform:none;font-size:13.5px;color:var(--ink-soft)" data-i18n="p.k3.d">DJ-szettek és afterparty-k, jellemzően éjfélig és tovább.</span></div>
+      <div><span data-i18n="p.k4.k">Családoknak</span><b data-i18n="p.k4.t">Bábszínház</b><br><span style="letter-spacing:0;text-transform:none;font-size:13.5px;color:var(--ink-soft)" data-i18n="p.k4.d">Délutáni előadások — ugyanaz a színpad, csak alacsonyabb közönséggel.</span></div>
+      <div><span data-i18n="p.k5.k">Folyamatosan</span><b data-i18n="p.k5.t">Kiállítás</b><br><span style="letter-spacing:0;text-transform:none;font-size:13.5px;color:var(--ink-soft)" data-i18n="p.k5.d">A falakon váltakozó anyag. Ha kiállítanál, írj — tényleg.</span></div>
+      <div><span data-i18n="p.k6.k">Bármikor</span><b data-i18n="p.k6.t">Karaoke</b><br><span style="letter-spacing:0;text-transform:none;font-size:13.5px;color:var(--ink-soft)" data-i18n="p.k6.d">A mikrofon mindenkié. Nincs zsűri, nincs kegyelem.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================== ARCHÍVUM ============================ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <div class="sec__idx" data-i18n="p.arch.idx">02 — Ez történt nálunk</div>
+        <h2 class="display" style="margin-top:20px" data-reveal data-i18n="p.arch.h2">Akik már<br>álltak itt</h2>
+      </div>
+      <div class="filters" role="group" aria-label="Szűrő">
+        <button type="button" data-filter="all"      aria-pressed="true"  data-i18n="f.all">Mind</button>
+        <button type="button" data-filter="koncert"  aria-pressed="false" data-i18n="f.concert">Koncert</button>
+        <button type="button" data-filter="szinhaz"  aria-pressed="false" data-i18n="f.theatre">Színház</button>
+        <button type="button" data-filter="fesztival" aria-pressed="false" data-i18n="f.fest">Fesztivál</button>
+      </div>
+    </div>
+
+    <div class="evt" data-stagger>
+      <div class="evt__row" data-kind="koncert">
+        <div class="evt__date num">2025.12.21</div>
+        <div class="evt__name">Punnany Massif</div>
+        <div class="evt__kind" data-i18n="kind.concert">Koncert</div>
+        <div class="evt__tag" data-i18n="tag.full">Telt ház</div>
+      </div>
+      <div class="evt__row" data-kind="fesztival">
+        <div class="evt__date num">2024.05</div>
+        <div class="evt__name">UNSCENE</div>
+        <div class="evt__kind" data-i18n="kind.fest">Művészeti egyetemek fesztiválja</div>
+        <div class="evt__tag" data-i18n="tag.host">Helyszín</div>
+      </div>
+      <div class="evt__row" data-kind="koncert">
+        <div class="evt__date num">2023.02.10</div>
+        <div class="evt__name">Álljunk meg!</div>
+        <div class="evt__kind" data-i18n="kind.concert2">Koncert · indie</div>
+        <div class="evt__tag">21:20</div>
+      </div>
+      <div class="evt__row" data-kind="szinhaz">
+        <div class="evt__date num">—</div>
+        <div class="evt__name">Garaczi László: Ovibrader</div>
+        <div class="evt__kind" data-i18n="kind.theatre">Kocsmaszínház</div>
+        <div class="evt__tag" data-i18n="tag.theatre">Színház</div>
+      </div>
+      <div class="evt__row" data-kind="koncert">
+        <div class="evt__date num">—</div>
+        <div class="evt__name">4S Street</div>
+        <div class="evt__kind" data-i18n="kind.concert">Koncert</div>
+        <div class="evt__tag" data-i18n="tag.host">Helyszín</div>
+      </div>
+      <div class="evt__row" data-kind="koncert">
+        <div class="evt__date num" data-i18n="evt.monthly">havonta</div>
+        <div class="evt__name">Csíki Jazz</div>
+        <div class="evt__kind" data-i18n="kind.jazz">Jazz-est</div>
+        <div class="evt__tag" data-i18n="tag.series">Sorozat</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================== PARTNEREK =========================== -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <div class="sec__idx" data-i18n="p.part.idx">03 — Akikkel dolgozunk</div>
+        <h2 class="display" style="margin-top:20px" data-reveal data-i18n="p.part.h2">Nem egyedül<br>csináljuk</h2>
+      </div>
+      <p class="lead" data-reveal data-i18n="p.part.lead">A város kulturális életének nagy része átmegy ezen a termen — vagy mi megyünk oda.</p>
+    </div>
+
+    <div class="partners" data-stagger>
+      <div><span data-i18n="pt.1.k">Fesztivál</span><b>Csíkszeredai Nemzetközi Jazzfesztivál</b></div>
+      <div><span data-i18n="pt.2.k">Színház</span><b>Csíki Játékszín</b></div>
+      <div><span data-i18n="pt.3.k">Városi</span><b>Csíkszereda Városnapok</b></div>
+      <div><span data-i18n="pt.4.k">Nyári</span><b>NyárON Szereda</b></div>
+      <div><span data-i18n="pt.5.k">Fesztivál</span><b>Cloud Festival</b></div>
+      <div><span data-i18n="pt.6.k">Fesztivál</span><b>Tusványos</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FELLÉPNÉL NÁLUNK? ====================== -->
+<section class="sec">
+  <div class="wrap">
+    <div class="duo" data-paste style="grid-template-columns:1fr">
+      <div class="duo__pane" style="min-height:clamp(300px,42vh,420px)">
+        <div class="duo__shot" style="background-image:url('assets/concert-vault-discoball.jpg')"></div>
+        <div class="duo__scrim"></div>
+        <div class="duo__c">
+          <div class="duo__t" style="font-size:clamp(24px,3.4vw,46px)" data-i18n="p.cta.t">Fellépnél nálunk?</div>
+          <p class="duo__d" style="max-width:46ch" data-i18n="p.cta.d">Zenekar, színtársulat, DJ, képzőművész — a terem nyitva áll. Írj egy sort, és megbeszéljük.</p>
+          <div style="margin-top:22px"><a class="btn" href="index.html#kapcsolat" data-i18n="p.cta.btn">Írj nekünk →</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <img src="assets/logo-hazard-triangle.jpg" alt="ANT BAR">
+        <div>
+          <div class="foot__name">ANTderGROUND</div>
+          <div class="foot__sub" data-i18n="foot.sub">Autonóm Neokonstruktivista Törekvés</div>
+        </div>
+      </div>
+      <ul class="foot__links">
+        <li><a href="program.html" data-i18n="nav.program">Program</a></li>
+        <li><a href="index.html#hely" data-i18n="nav.place">A hely</a></li>
+        <li><a href="index.html#nyitva" data-i18n="nav.hours">Nyitvatartás</a></li>
+        <li><a href="index.html#kapcsolat" data-i18n="nav.contact">Kapcsolat</a></li>
+      </ul>
+    </div>
+    <div class="foot__bottom">
+      <div>© 2021—2026 ANTderGROUND ANT BAR · Csíkszereda</div>
+      <div data-i18n="foot.made">Nincs megállás</div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/loader.js"></script>
+<script src="js/site.js"></script>
+<script src="js/motion.js"></script>
+</body>
+</html>

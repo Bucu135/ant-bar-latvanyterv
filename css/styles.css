@@ -1,0 +1,564 @@
+/* =========================================================================
+   ANT BAR — ANTderGROUND · Csíkszereda
+   Angle: A · Underground / DIY plakát  +  duál hordozó (nappal ↔ éjjel)
+
+   EGY PLAKÁT, KÉT HORDOZÓ
+   A tipográfia, a jelzőszalag, a rács és a szövegpozíció nem mozdul.
+   Csak a hordozó vált: nappal újságpapír, éjjel fal.
+   ========================================================================= */
+
+/* ---- REGISZTRÁLT VÁLTOZÓK -----------------------------------------------
+   Enélkül a var()-ból épülő gradiensek UGRANAK a hordozó-váltásnál,
+   míg a tömör felületek fade-elnek — ettől csúszik szét a kompozíció.
+   Regisztrálva maguk a színek interpolálódnak, képkockánként.            */
+@property --bg          { syntax:'<color>';  inherits:true; initial-value:#E8E1CE }
+@property --bg-deep     { syntax:'<color>';  inherits:true; initial-value:#DDD4BC }
+@property --ink         { syntax:'<color>';  inherits:true; initial-value:#14120D }
+@property --ink-soft    { syntax:'<color>';  inherits:true; initial-value:#4B463A }
+@property --hair        { syntax:'<color>';  inherits:true; initial-value:rgba(20,18,13,.22) }
+@property --tape-a      { syntax:'<color>';  inherits:true; initial-value:#F2B705 }
+@property --tape-b      { syntax:'<color>';  inherits:true; initial-value:#14120D }
+@property --tint        { syntax:'<color>';  inherits:true; initial-value:rgba(232,225,206,.22) }
+@property --stamp       { syntax:'<color>';  inherits:true; initial-value:rgba(20,18,13,.75) }
+@property --logo-border { syntax:'<color>';  inherits:true; initial-value:#14120D }
+@property --glow        { syntax:'<color>';  inherits:true; initial-value:rgba(255,208,31,0) }
+@property --btn-ink     { syntax:'<color>';  inherits:true; initial-value:#14120D }
+@property --grain       { syntax:'<number>'; inherits:true; initial-value:.085 }
+
+/* ---- HORDOZÓ-VÁLTÁS ------------------------------------------------------
+   A teljes oldalt a böngésző keveri át pillanatképként, GPU-n.
+   Ez fedi a gradienseket, szűrőket és a fotó-cserét is — egyben. */
+::view-transition-old(root),
+::view-transition-new(root){
+  animation-duration:.55s;
+  animation-timing-function:cubic-bezier(.4,0,.2,1);
+}
+
+/* ---- ALAP --------------------------------------------------------------- */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+html{
+  /* NAPPALI HORDOZÓ — újságpapír */
+  --y:#F2B705;
+  --y-hot:#FFD01F;
+  /* A hazard-sárga MEZŐNEK kiváló, SZÖVEGNEK viszont krém papíron
+     olvashatatlan. Szövegre ez a sötétített változat megy. */
+  --y-text:#8A6300;
+
+  --bg:#E8E1CE;
+  --bg-deep:#DDD4BC;
+  --ink:#14120D;
+  --ink-soft:#4B463A;
+  --hair:rgba(20,18,13,.22);
+  --tape-a:#F2B705;
+  --tape-b:#14120D;
+  --tint:rgba(232,225,206,.22);
+  --stamp:rgba(20,18,13,.75);
+  --logo-border:#14120D;
+  --glow:rgba(255,208,31,0);
+  --btn-ink:#14120D;
+  --grain:.085;
+  --photo-filter:grayscale(1) contrast(1.62) brightness(1.06);
+
+  /* A hordozó-váltást a View Transition API keveri (lásd lentebb), NEM
+     elemenkénti CSS-transition. 13 regisztrált szín animálása az egész
+     dokumentum stílusát újraszámoltatta minden képkockán — ez volt a lag.
+     A --dur:0s így minden téma-kötött átmenetet azonnalivá tesz,
+     a hover-effektek viszont (explicit .3s/.4s) érintetlenül maradnak. */
+  --dur:0s;
+  --ez:cubic-bezier(.4,0,.2,1);
+
+  /* rács */
+  --pad:clamp(20px,5vw,64px);
+  --maxw:1380px;
+
+  scroll-behavior:smooth;
+  background:var(--bg);
+  /* A döntött jelzőszalagok szándékosan túlnyúlnak a viewporton.
+     A `clip` levágja őket vízszintes görgetősáv nélkül — és a `hidden`-nel
+     ellentétben nem csinál görgetőkonténert, tehát a fix fejléc sértetlen. */
+  overflow-x:clip;
+}
+html.is-night{
+  /* ÉJSZAKAI HORDOZÓ — fal */
+  --y-text:#FFD01F;
+  --bg:#0A0A0A;
+  --bg-deep:#000;
+  --ink:#F4F1E8;
+  --ink-soft:#B0AB9E;
+  --hair:rgba(244,241,232,.18);
+  --tape-a:#FFD01F;
+  --tape-b:#0A0A0A;
+  --tint:rgba(242,183,5,.17);
+  --stamp:rgba(255,208,31,.85);
+  --logo-border:rgba(244,241,232,0);
+  --glow:rgba(255,208,31,.42);
+  --btn-ink:#F4F1E8;
+  --grain:.11;
+  --photo-filter:grayscale(1) contrast(1.34) brightness(.5);
+}
+
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Courier Prime',ui-monospace,'Cascadia Mono',Menlo,monospace;
+  font-size:16.5px;
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+
+  transition:
+    --bg var(--dur) var(--ez),        --bg-deep var(--dur) var(--ez),
+    --ink var(--dur) var(--ez),       --ink-soft var(--dur) var(--ez),
+    --hair var(--dur) var(--ez),      --tape-a var(--dur) var(--ez),
+    --tape-b var(--dur) var(--ez),    --tint var(--dur) var(--ez),
+    --stamp var(--dur) var(--ez),     --logo-border var(--dur) var(--ez),
+    --glow var(--dur) var(--ez),      --btn-ink var(--dur) var(--ez),
+    --grain var(--dur) var(--ez),
+    background-color var(--dur) var(--ez), color var(--dur) var(--ez);
+}
+
+/* xerox-szemcse — EGY réteg, mix-blend-mode NÉLKÜL.
+   A blend a görgetés fő fékje volt: teljes képernyős keverést kényszerít
+   minden képkockán. Középszürke zaj alacsony opacitáson sötét alapon
+   világosít, világoson sötétít — vagyis magától jó mindkét hordozón. */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:900;
+  opacity:var(--grain);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+/* Szöveg-kijelölés: áttetsző sárga, nem tömör blokk — a teli sárga mező
+   nagy display-betűkön vastagnak és igénytelennek hatott. */
+::selection{background:rgba(242,183,5,.40);color:inherit;text-shadow:none}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
+
+/* horgony-ugrásnál a fix fejléc ne takarja el a szekció tetejét */
+section[id],header[id]{scroll-margin-top:96px}
+
+/* ---- TIPOGRÁFIA --------------------------------------------------------- */
+.display{
+  font-family:'Archivo Black',Impact,sans-serif;
+  text-transform:uppercase;
+  letter-spacing:-.035em;
+  line-height:.86;
+  font-weight:400;
+}
+/* 320px-en a 44px-es alsó határ mellett a HANGYABOLY kilógott a képernyőről */
+h1.display{font-size:clamp(33px,8.4vw,132px)}
+h2.display{font-size:clamp(27px,5.6vw,80px)}
+h3.display{font-size:clamp(20px,2.3vw,30px);letter-spacing:-.02em;line-height:1.05}
+
+.hl{
+  display:inline-block;background:var(--y);color:#14120D;
+  padding:0 .14em .06em;transform:rotate(-1.4deg);
+}
+.eyebrow{
+  font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;font-weight:700;
+  color:var(--ink-soft);
+}
+.eyebrow.acc{color:var(--y-text)}
+.lead{font-size:clamp(16.5px,1.35vw,19px);line-height:1.78;max-width:46ch;color:var(--ink-soft)}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+
+/* ---- JELZŐSZALAG -------------------------------------------------------- */
+.tape{
+  position:relative;height:38px;overflow:hidden;
+  background:repeating-linear-gradient(-45deg,var(--tape-a) 0 22px,var(--tape-b) 22px 44px);
+  box-shadow:0 0 26px var(--glow);
+}
+.tape--tilt{transform:rotate(-1.8deg);width:112%;margin-left:-6%}
+.tape--tilt-r{transform:rotate(1.4deg);width:112%;margin-left:-6%}
+.tape__run{
+  position:absolute;inset:0;display:flex;align-items:center;gap:56px;white-space:nowrap;
+  font-size:11.5px;letter-spacing:.32em;font-weight:700;text-transform:uppercase;
+  color:var(--tape-b);will-change:transform;
+}
+
+/* ---- FEJLÉC — lebeg, nincs sáv és nincs záróvonal -----------------------
+   A hero tetején teljesen átlátszó (ott a kép éle olvad be alatta).
+   Görgetéskor lágyan kifutó fátyol jelenik meg mögötte: az alsó éle
+   nullába fut, tehát olvasható lesz a menü, de vágóvonal sehol nincs.  */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:800;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px var(--pad);
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;
+  transition:padding .35s var(--ez);
+}
+.nav::before{
+  content:'';position:absolute;left:0;right:0;top:0;bottom:-40px;z-index:-1;
+  pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,var(--bg) 0%,var(--bg) 52%,rgba(0,0,0,0) 100%);
+  transition:opacity .4s var(--ez);
+}
+.nav.is-stuck::before{opacity:1}
+.nav.is-stuck{padding-block:14px}
+.nav.is-stuck .nav__menu{color:var(--ink)}
+.nav__brand{display:flex;align-items:center;gap:12px;letter-spacing:.16em;flex:none}
+.nav__brand img{
+  width:30px;height:30px;object-fit:cover;flex:none;
+  border:1.5px solid var(--logo-border);
+  transition:border-color var(--dur) var(--ez);
+}
+.nav__right{display:flex;align-items:center;gap:28px}
+.nav__menu{display:flex;gap:26px;color:var(--ink-soft);transition:color var(--dur) var(--ez)}
+.nav__menu a{position:relative;padding-bottom:4px;transition:color .3s}
+.nav__menu a::after{
+  content:'';position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--y);
+  transition:right .35s var(--ez);
+}
+.nav__menu a:hover,.nav__menu a[aria-current]{color:var(--ink)}
+.nav__menu a:hover::after,.nav__menu a[aria-current]::after{right:0}
+
+/* hordozó-kapcsoló — a site egyik fő attrakciója, tehát legyen látható */
+.swap{
+  display:flex;border:2px solid var(--ink);flex:none;
+  box-shadow:4px 4px 0 var(--ink);
+  transition:border-color var(--dur) var(--ez),box-shadow var(--dur) var(--ez),transform .25s var(--ez);
+}
+.swap:hover{transform:translate(1px,1px);box-shadow:3px 3px 0 var(--ink)}
+.swap button{
+  font:inherit;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;
+  background:none;border:0;color:var(--ink-soft);padding:12px 18px;cursor:pointer;
+  display:flex;align-items:center;gap:9px;line-height:1;
+  transition:background var(--dur) var(--ez),color var(--dur) var(--ez);
+}
+/* jelölő négyzet: üres = inaktív, tömör = aktív */
+.swap button::before{
+  content:'';width:9px;height:9px;flex:none;border:2px solid currentColor;
+  transition:background .3s var(--ez);
+}
+.swap button[aria-pressed="true"]::before{background:currentColor}
+.swap button:hover{color:var(--ink)}
+.swap button + button{border-left:2px solid var(--ink);transition:border-color var(--dur) var(--ez)}
+.swap button[aria-pressed="true"]{background:var(--y);color:#14120D}
+.is-night .swap button[aria-pressed="true"]{box-shadow:inset 0 0 22px rgba(255,208,31,.55)}
+
+.nav__burger{display:none;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:6px}
+
+/* ---- GOMBOK ------------------------------------------------------------- */
+.btn{
+  display:inline-block;background:var(--y);color:#14120D;
+  font-size:11.5px;letter-spacing:.17em;text-transform:uppercase;font-weight:700;
+  padding:15px 26px;box-shadow:5px 5px 0 var(--btn-ink);
+  transition:transform .3s var(--ez),box-shadow .3s var(--ez);
+  will-change:transform;
+}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--btn-ink)}
+.btn--ghost{
+  background:transparent;color:var(--ink);border:1.5px solid var(--hair);box-shadow:none;
+  transition:border-color .3s,color var(--dur) var(--ez);
+}
+.btn--ghost:hover{transform:none;border-color:var(--y)}
+
+/* ---- HERO --------------------------------------------------------------- */
+/* A hero függőleges rendje FOLYAMATBAN dől el, nem abszolút offsetekkel:
+   [nav-hely] → szalag → tartalom (kitölti a maradékot) → adatsáv.
+   Így alacsony vagy nagyon széles ablakban sem tud a szalag a főcímre futni. */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.hero__photo{position:absolute;right:0;top:0;bottom:0;width:58%;z-index:0;overflow:hidden}
+.hero__photo .shot{
+  position:absolute;inset:-6% 0 -6% 0;background-position:center 42%;background-size:cover;
+  filter:var(--photo-filter);will-change:transform;
+  transition:filter var(--dur) var(--ez),opacity var(--dur) var(--ez);
+}
+.hero__photo .shot--day  {background-image:url('../assets/bartender-daylight.jpg');opacity:1}
+.hero__photo .shot--night{background-image:url('../assets/concert-vault-discoball.jpg');opacity:0}
+.is-night .hero__photo .shot--day{opacity:0}
+.is-night .hero__photo .shot--night{opacity:1}
+/* a kép élei beleolvadnak a hordozóba — nincs látható elválasztó vonal sehol */
+.hero__photo::after{
+  content:'';position:absolute;inset:0;z-index:2;
+  background:
+    linear-gradient(180deg,var(--bg) 0%,rgba(0,0,0,0) 22%),
+    linear-gradient(90deg,var(--bg) 0%,var(--bg) 8%,rgba(0,0,0,0) 38%),
+    linear-gradient(0deg,var(--bg) 0%,rgba(0,0,0,0) 12%),
+    var(--tint);
+}
+.hero__tape{position:relative;z-index:3;flex:none;margin-top:clamp(86px,11vh,126px)}
+
+.hero__body{
+  position:relative;z-index:5;flex:1 1 auto;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(26px,5vh,58px) var(--pad);
+  max-width:var(--maxw);margin:0 auto;width:100%;
+}
+.hero__state{display:flex;align-items:center;gap:12px;margin-bottom:26px;font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:700}
+.hero__bulb{width:9px;height:9px;background:var(--y);flex:none;transition:box-shadow var(--dur) var(--ez)}
+.is-night .hero__bulb{box-shadow:0 0 15px var(--y-hot)}
+/* A maszk magassága és a benne csúszó sor sormagassága KÖTELEZŐEN egyezik,
+   különben a szöveg alja levágódik (a törzs 1.8-as line-height-ját örökölné). */
+.hero__swapline{position:relative;display:inline-block;height:1.5em;line-height:1.5;overflow:hidden;vertical-align:bottom}
+.hero__swapline i{display:block;font-style:normal;line-height:1.5;transition:transform var(--dur) var(--ez)}
+.is-night .hero__swapline i{transform:translateY(-1.5em)}
+
+/* A két szöveg EGY rácscellába kerül egymásra: a konténer magassága
+   így magától a hosszabbikhoz igazodik. Fix magassággal mobilon
+   a szöveg a CTA-gomb alá csúszott. */
+.hero__lead{
+  display:grid;margin-top:30px;padding-left:20px;
+  border-left:3px solid var(--y);max-width:47ch;
+}
+.hero__lead p{grid-area:1/1;transition:opacity var(--dur) var(--ez),transform var(--dur) var(--ez)}
+.hero__lead p.night{opacity:0;transform:translateY(12px)}
+.is-night .hero__lead p.day{opacity:0;transform:translateY(-12px)}
+.is-night .hero__lead p.night{opacity:1;transform:none}
+
+.hero__cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;align-items:center}
+.hero__stamp{
+  position:absolute;right:calc(var(--pad) + 10px);top:34%;width:142px;height:142px;border-radius:50%;
+  border:2px dashed var(--stamp);color:var(--stamp);display:grid;place-items:center;text-align:center;
+  font-size:9.5px;letter-spacing:.15em;line-height:1.9;text-transform:uppercase;font-weight:700;
+  transform:rotate(-12deg);z-index:6;
+  transition:color var(--dur) var(--ez),border-color var(--dur) var(--ez);
+}
+
+/* alsó adatsáv */
+.ticker{
+  position:relative;z-index:6;flex:none;
+  background:var(--bg-deep);border-top:2px solid var(--y);
+  transition:background var(--dur) var(--ez);
+}
+.ticker__in{display:flex;max-width:var(--maxw);margin:0 auto;padding:18px var(--pad) 20px}
+.ticker__cell{flex:1;padding-right:22px;border-right:1px solid var(--hair);transition:border-color var(--dur) var(--ez)}
+.ticker__cell:last-child{border-right:0;padding-right:0}
+.ticker__k{font-size:9.5px;letter-spacing:.21em;text-transform:uppercase;color:var(--ink-soft);transition:color var(--dur) var(--ez)}
+.ticker__v{
+  font-family:'Archivo Black',Impact,sans-serif;font-size:clamp(16px,1.6vw,22px);
+  margin-top:7px;letter-spacing:-.015em;position:relative;
+  height:1.4em;line-height:1.4;overflow:hidden;
+}
+.ticker__v i{display:block;font-style:normal;line-height:1.4;transition:transform var(--dur) var(--ez)}
+.is-night .ticker__v i{transform:translateY(-1.4em)}
+.ticker__v em{color:var(--y-text);font-style:normal}
+
+/* ---- SZEKCIÓ-ALAP ------------------------------------------------------- */
+.sec{padding:clamp(80px,11vh,150px) 0;position:relative}
+.sec__head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap;margin-bottom:clamp(38px,5vh,64px)}
+.sec__idx{
+  font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:700;color:var(--y-text);
+  display:flex;align-items:center;gap:12px;
+}
+.sec__idx::before{content:'';width:34px;height:2px;background:var(--y);display:block}
+
+/* ---- A NÉV — a márka gyöngyszeme ---------------------------------------- */
+.name{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);transition:border-color var(--dur) var(--ez)}
+.name__row{
+  display:grid;grid-template-columns:minmax(120px,17%) 1fr;gap:clamp(16px,3vw,48px);
+  padding:clamp(22px,3.2vh,38px) 0;border-bottom:1px solid var(--hair);
+  align-items:baseline;transition:border-color var(--dur) var(--ez);
+}
+.name__row:last-child{border-bottom:0}
+.name__letter{
+  font-family:'Archivo Black',Impact,sans-serif;font-size:clamp(56px,9vw,140px);line-height:.8;
+  color:var(--y);letter-spacing:-.05em;
+}
+.name__word{font-family:'Archivo Black',Impact,sans-serif;font-size:clamp(24px,3.6vw,54px);line-height:.98;text-transform:uppercase;letter-spacing:-.03em}
+.name__gloss{margin-top:12px;font-size:15px;line-height:1.75;color:var(--ink-soft);max-width:52ch}
+
+/* ---- KÉT HASÁB + STATOK ------------------------------------------------- */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:start}
+.cols p + p{margin-top:1.5em}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair);margin-top:clamp(40px,6vh,72px);transition:background var(--dur) var(--ez),border-color var(--dur) var(--ez)}
+.stats__cell{background:var(--bg);padding:clamp(22px,3vw,34px);transition:background var(--dur) var(--ez)}
+.stats__v{font-family:'Archivo Black',Impact,sans-serif;font-size:clamp(34px,4.6vw,62px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stats__v small{font-size:.42em;letter-spacing:0}
+.stats__k{margin-top:12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);transition:color var(--dur) var(--ez)}
+
+/* ---- DUÁL SÁV — nappal ↔ éjjel ------------------------------------------ */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink);transition:border-color var(--dur) var(--ez)}
+.duo__pane{position:relative;min-height:clamp(340px,52vh,520px);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,3.4vw,44px);overflow:hidden}
+.duo__pane + .duo__pane{border-left:2px solid var(--ink);transition:border-color var(--dur) var(--ez)}
+.duo__shot{position:absolute;inset:0;background-size:cover;background-position:center;filter:var(--photo-filter);transition:filter var(--dur) var(--ez),transform 1.2s var(--ez)}
+.duo__pane:hover .duo__shot{transform:scale(1.04)}
+.duo__scrim{position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 4%,rgba(0,0,0,0) 62%),var(--tint)}
+.duo__c{position:relative;z-index:2}
+.duo__time{font-family:'Archivo Black',Impact,sans-serif;font-size:clamp(30px,3.6vw,50px);letter-spacing:-.04em;color:var(--y);font-variant-numeric:tabular-nums}
+.duo__t{margin-top:10px;font-size:clamp(19px,2vw,26px);font-family:'Archivo Black',Impact,sans-serif;text-transform:uppercase;letter-spacing:-.02em;line-height:1.05}
+.duo__d{margin-top:14px;font-size:15px;line-height:1.72;color:var(--ink-soft);max-width:38ch}
+
+/* ---- PROGRAM / ARCHÍVUM ------------------------------------------------- */
+.evt{border-top:2px solid var(--ink);transition:border-color var(--dur) var(--ez)}
+.evt__row{
+  display:grid;grid-template-columns:150px 1fr 200px 130px;gap:clamp(14px,2.4vw,34px);
+  align-items:center;padding:clamp(20px,2.6vh,30px) 0;
+  border-bottom:1px solid var(--hair);position:relative;
+  transition:border-color var(--dur) var(--ez);
+}
+/* Hover: nem sárga tömb, hanem egy növekvő alsó vonal + apró elmozdulás.
+   A tömör mező vastagnak és igénytelennek hatott. */
+.evt__row::after{
+  content:'';position:absolute;left:0;bottom:-1px;height:2px;width:0;
+  background:var(--y);transition:width .5s var(--ez);
+}
+.evt__row:hover::after{width:100%}
+.evt__name{transition:transform .4s var(--ez)}
+.evt__row:hover .evt__name{transform:translateX(7px)}
+.evt__row:hover .evt__date{color:var(--y-text)}
+.evt__row:hover .evt__tag{border-color:var(--y);color:var(--ink)}
+.evt__date{font-size:13px;letter-spacing:.1em;color:var(--ink-soft);font-variant-numeric:tabular-nums;transition:color var(--dur) var(--ez)}
+.evt__name{font-family:'Archivo Black',Impact,sans-serif;font-size:clamp(19px,2.3vw,32px);text-transform:uppercase;letter-spacing:-.025em;line-height:1.04}
+.evt__kind{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);transition:color var(--dur) var(--ez)}
+.evt__tag{justify-self:end;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;border:1.5px solid var(--hair);padding:6px 11px;color:var(--ink-soft);transition:border-color var(--dur) var(--ez),color var(--dur) var(--ez)}
+
+/* ---- GALÉRIA ------------------------------------------------------------ */
+.gal{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(10px,1.4vw,20px)}
+.gal figure{position:relative;overflow:hidden;background:var(--bg-deep)}
+.gal img{width:100%;height:100%;object-fit:cover;filter:var(--photo-filter);transition:filter var(--dur) var(--ez),transform 1.3s var(--ez)}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{
+  position:absolute;left:0;bottom:0;right:0;padding:14px 16px;
+  font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#F4F1E8;
+  background:linear-gradient(0deg,rgba(10,10,10,.86),rgba(10,10,10,0));
+}
+.gal .g1{grid-column:span 7;aspect-ratio:16/10}
+.gal .g2{grid-column:span 5;aspect-ratio:4/5}
+.gal .g3{grid-column:span 5;aspect-ratio:16/11}
+.gal .g4{grid-column:span 7;aspect-ratio:16/9}
+
+/* ---- NYITVATARTÁS — a számok mint motívum ------------------------------- */
+.hours{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,80px);align-items:start}
+.hours__list{border-top:2px solid var(--ink);transition:border-color var(--dur) var(--ez)}
+.hours__row{
+  display:grid;grid-template-columns:1fr auto;gap:20px;align-items:baseline;
+  padding:clamp(15px,2vh,22px) 0;border-bottom:1px solid var(--hair);
+  transition:border-color var(--dur) var(--ez);
+}
+.hours__row[data-now="1"]{border-bottom-color:var(--y)}
+.hours__d{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);transition:color var(--dur) var(--ez)}
+.hours__row[data-now="1"] .hours__d{color:var(--y-text)}
+.hours__h{
+  font-family:'Archivo Black',Impact,sans-serif;font-size:clamp(22px,2.7vw,38px);
+  letter-spacing:-.03em;font-variant-numeric:tabular-nums;
+}
+.hours__note{margin-top:26px;font-size:14px;line-height:1.7;color:var(--ink-soft);max-width:42ch}
+
+/* ---- KAPCSOLAT ---------------------------------------------------------- */
+.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,5vw,74px);align-items:start}
+.field{display:block;margin-bottom:22px}
+.field span{display:block;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:9px;transition:color var(--dur) var(--ez)}
+.field input,.field textarea{
+  width:100%;font:inherit;font-size:15px;color:var(--ink);background:transparent;
+  border:0;border-bottom:2px solid var(--hair);padding:11px 2px;
+  transition:border-color .3s,color var(--dur) var(--ez);
+}
+.field input:focus,.field textarea:focus{outline:0;border-bottom-color:var(--y)}
+.field textarea{resize:vertical;min-height:110px}
+.contact__meta{border-top:2px solid var(--ink);margin-top:0;transition:border-color var(--dur) var(--ez)}
+.contact__row{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--hair);align-items:baseline;transition:border-color var(--dur) var(--ez)}
+.contact__k{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);transition:color var(--dur) var(--ez)}
+.contact__v{font-size:16px}
+.contact__v a:hover{color:var(--y-text)}
+.map{margin-top:26px;border:2px solid var(--ink);aspect-ratio:16/9;overflow:hidden;transition:border-color var(--dur) var(--ez)}
+.map iframe{width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.05)}
+.is-night .map iframe{filter:grayscale(1) invert(.92) contrast(.9)}
+
+/* ---- LÁBLÉC ------------------------------------------------------------- */
+.foot{padding:clamp(56px,8vh,96px) 0 40px;border-top:2px solid var(--ink);transition:border-color var(--dur) var(--ez)}
+.foot__top{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap;align-items:flex-start}
+.foot__brand{display:flex;align-items:center;gap:14px}
+.foot__brand img{width:52px;height:52px;object-fit:cover;border:1.5px solid var(--logo-border);transition:border-color var(--dur) var(--ez)}
+.foot__name{font-family:'Archivo Black',Impact,sans-serif;font-size:20px;letter-spacing:-.01em;text-transform:uppercase}
+.foot__sub{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-top:5px;transition:color var(--dur) var(--ez)}
+.foot__links{display:flex;gap:26px;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+.foot__links a:hover{color:var(--y-text)}
+.foot__bottom{margin-top:44px;padding-top:22px;border-top:1px solid var(--hair);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);transition:border-color var(--dur) var(--ez),color var(--dur) var(--ez)}
+
+/* ---- BELSŐ OLDAL FEJLÉCE (program.html) --------------------------------- */
+.phead{padding:clamp(140px,20vh,210px) 0 clamp(40px,6vh,70px);position:relative;overflow:hidden}
+.phead__photo{position:absolute;right:0;top:0;bottom:0;width:46%;z-index:0}
+.phead__photo .shot{position:absolute;inset:0;background-size:cover;background-position:center 38%;filter:var(--photo-filter);transition:filter var(--dur) var(--ez)}
+.phead__photo::after{
+  content:'';position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,var(--bg) 0%,rgba(0,0,0,0) 26%),
+    linear-gradient(90deg,var(--bg) 0%,rgba(0,0,0,0) 30%),
+    linear-gradient(0deg,var(--bg) 2%,rgba(0,0,0,0) 40%),
+    var(--tint);
+}
+.phead__in{position:relative;z-index:2}
+
+/* szűrő-sor */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:clamp(30px,4vh,48px)}
+.filters button{
+  font:inherit;font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;font-weight:700;
+  background:transparent;color:var(--ink-soft);border:1.5px solid var(--hair);
+  padding:10px 16px;cursor:pointer;transition:.3s;
+}
+.filters button:hover{border-color:var(--y);color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--y);border-color:var(--y);color:#14120D}
+
+/* partner-rács */
+.partners{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);transition:background var(--dur) var(--ez),border-color var(--dur) var(--ez)}
+.partners div{background:var(--bg);padding:26px 22px;font-size:13.5px;line-height:1.5;transition:background var(--dur) var(--ez)}
+.partners div span{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
+
+/* ---- LOADER ------------------------------------------------------------- */
+.loader{
+  position:fixed;inset:0;z-index:1200;background:var(--bg);
+  display:grid;place-items:center;transition:opacity .6s var(--ez),visibility .6s;
+}
+.loader.is-done{opacity:0;visibility:hidden}
+.loader__in{text-align:center}
+.loader__mark{width:64px;height:64px;margin:0 auto 20px;object-fit:cover;border:2px solid var(--logo-border)}
+.loader__word{font-family:'Archivo Black',Impact,sans-serif;font-size:34px;letter-spacing:.3em;text-transform:uppercase;padding-left:.3em}
+.loader__bar{width:170px;height:3px;background:var(--hair);margin:22px auto 0;overflow:hidden}
+.loader__bar i{display:block;height:100%;width:0;background:var(--y);transition:width .8s var(--ez)}
+
+/* ---- RESPONSIVE --------------------------------------------------------- */
+/* a döntött szalag ~24px-et kilóg a saját dobozából — legyen alatta levegő */
+.hero__tape{margin-bottom:clamp(12px,2.4vh,30px)}
+
+/* alacsony ablakban a bélyegző ütközne — inkább nincs */
+@media (max-height:700px){.hero__stamp{display:none}}
+
+@media (max-width:1080px){
+  .evt__row{grid-template-columns:120px 1fr 150px;}
+  .evt__tag{display:none}
+  .hero__stamp{width:118px;height:118px;font-size:8.5px}
+}
+@media (max-width:900px){
+  body{font-size:16px}
+  .cols,.hours,.contact,.duo{grid-template-columns:1fr}
+  .duo__pane + .duo__pane{border-left:0;border-top:2px solid var(--ink)}
+  .hero__photo{width:100%;opacity:.42}
+  .hero__stamp{display:none}
+  .gal .g1,.gal .g2,.gal .g3,.gal .g4{grid-column:span 12}
+  .nav__menu{display:none}
+  .nav__burger{display:block}
+  .ticker__in{flex-wrap:wrap;gap:16px 0}
+  .ticker__cell{flex:0 0 50%;border-right:0;padding-right:14px}
+  .phead__photo{width:100%;opacity:.35}
+}
+@media (max-width:620px){
+  /* 320–390px-en a márkanév + kapcsoló + menügomb együtt kilógott.
+     A logó marad, a szöveges márkanév megy — a kapcsoló fontosabb nála. */
+  .nav{padding-inline:16px;gap:10px}
+  .nav__brand span{display:none}
+  /* a státusz-sor vége 320px-en levágódott a maszkban */
+  .hero__state{font-size:10px;letter-spacing:.16em;gap:9px}
+  .nav__right{gap:12px}
+  .swap{box-shadow:3px 3px 0 var(--ink)}
+  .swap button{padding:9px 10px;font-size:10px;gap:6px;letter-spacing:.1em}
+  .swap button::before{width:8px;height:8px}
+  .nav__burger{font-size:10px;letter-spacing:.14em;padding:6px 2px}
+  .stats{grid-template-columns:1fr}
+  .evt__row{grid-template-columns:1fr;gap:8px;align-items:start}
+  .evt__date{order:-1}
+  .name__row{grid-template-columns:1fr;gap:6px}
+  .name__letter{font-size:clamp(48px,17vw,90px)}
+  .ticker__cell{flex:0 0 100%}
+  .foot__links{gap:16px;flex-wrap:wrap}
+}
+
+/* ---- MOZGÁS-CSÖKKENTÉS -------------------------------------------------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .tape__run{transform:none!important}
+}

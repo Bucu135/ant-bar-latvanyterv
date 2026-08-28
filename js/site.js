@@ -1,0 +1,121 @@
+/* =========================================================================
+   ANT BAR — site.js
+   Hordozó-váltás (nappal ↔ éjjel), nyitvatartás-kiemelés, űrlap, menü.
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var KEY = 'ant-hordozo';
+
+  /* ---- HORDOZÓ ---------------------------------------------------------
+     Alapból a látogató órája dönt: nyitástól 18:00-ig nappal, utána éjjel.
+     A fejléc kapcsolója felülírja, és a böngésző megjegyzi.              */
+  function clockSaysNight() {
+    var h = new Date().getHours();
+    return (h >= 18 || h < 7);
+  }
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function commit(night, remember) {
+    root.classList.toggle('is-night', night);
+    var btns = document.querySelectorAll('[data-swap]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', String(btns[i].dataset.swap === (night ? 'night' : 'day')));
+    }
+    if (remember) {
+      try { localStorage.setItem(KEY, night ? 'night' : 'day'); } catch (e) {}
+    }
+  }
+
+  /* A váltást a böngésző keveri át pillanatképként — így egyetlen
+     GPU-műveletbe fér bele az egész oldal, stílus-újraszámolás nélkül. */
+  function apply(night, remember, animate) {
+    if (animate && !reduce && document.startViewTransition) {
+      document.startViewTransition(function () { commit(night, remember); });
+    } else {
+      commit(night, remember);
+    }
+  }
+
+  var stored = null;
+  try { stored = localStorage.getItem(KEY); } catch (e) {}
+  apply(stored ? stored === 'night' : clockSaysNight(), false, false);
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-swap]');
+    if (!b) return;
+    apply(b.dataset.swap === 'night', true, true);
+  });
+
+  /* ---- FEJLÉC-FÁTYOL ---------------------------------------------------
+     A hero legtetején a menü szabadon lebeg. Amint elindul a görgetés,
+     lágy fátyol úszik be mögé, hogy fotón és szalagon is olvasható legyen. */
+  var nav = document.querySelector('.nav');
+  if (nav) {
+    var stuck = false;
+    var check = function () {
+      var on = (window.scrollY || 0) > 40;
+      if (on !== stuck) { stuck = on; nav.classList.toggle('is-stuck', on); }
+    };
+    window.addEventListener('scroll', check, { passive: true });
+    check();
+  }
+
+  /* ---- NYITVATARTÁS — a mai nap kiemelése ------------------------------ */
+  var today = new Date().getDay();            // 0 = vasárnap
+  var rows = document.querySelectorAll('[data-day]');
+  for (var r = 0; r < rows.length; r++) {
+    var days = rows[r].dataset.day.split(',');
+    if (days.indexOf(String(today)) > -1) rows[r].setAttribute('data-now', '1');
+  }
+
+  /* ---- MOBIL MENÜ ------------------------------------------------------ */
+  var burger = document.querySelector('.nav__burger');
+  var menu = document.querySelector('.nav__menu');
+  if (burger && menu) {
+    burger.addEventListener('click', function () {
+      var open = menu.style.display === 'flex';
+      menu.style.display = open ? '' : 'flex';
+      if (!open) {
+        menu.style.position = 'fixed';
+        menu.style.inset = '76px var(--pad) auto';
+        menu.style.flexDirection = 'column';
+        menu.style.gap = '18px';
+        menu.style.background = 'var(--bg)';
+        menu.style.padding = '24px';
+        menu.style.border = '2px solid var(--ink)';
+      }
+      burger.textContent = open ? 'Menü' : 'Bezár';
+    });
+  }
+
+  /* ---- PROGRAM-SZŰRŐ (program.html) ------------------------------------ */
+  var filters = document.querySelectorAll('[data-filter]');
+  if (filters.length) {
+    Array.prototype.forEach.call(filters, function (b) {
+      b.addEventListener('click', function () {
+        var kind = b.dataset.filter;
+        Array.prototype.forEach.call(filters, function (o) {
+          o.setAttribute('aria-pressed', String(o === b));
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('[data-kind]'), function (row) {
+          var hit = (kind === 'all' || row.dataset.kind === kind);
+          row.style.display = hit ? '' : 'none';
+        });
+      });
+    });
+  }
+
+  /* ---- ŰRLAP — demó, nem küld sehova ----------------------------------- */
+  var form = document.querySelector('form[data-demo]');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var out = form.querySelector('[data-formmsg]');
+      if (out) out.textContent = 'Köszönjük — hamarosan válaszolunk.';
+      form.reset();
+    });
+  }
+})();
