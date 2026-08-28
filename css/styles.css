@@ -57,7 +57,7 @@ html{
   --logo-border:#14120D;
   --glow:rgba(255,208,31,0);
   --btn-ink:#14120D;
-  --grain:.085;
+  --grain:.095;
   --photo-filter:grayscale(1) contrast(1.62) brightness(1.06);
 
   /* A hordozó-váltást a View Transition API keveri (lásd lentebb), NEM
@@ -94,7 +94,7 @@ html.is-night{
   --logo-border:rgba(244,241,232,0);
   --glow:rgba(255,208,31,.42);
   --btn-ink:#F4F1E8;
-  --grain:.11;
+  --grain:.095;   /* azonos ertek mindket hordozon: a zaj kereszt-usztatasa vibralt */
   --photo-filter:grayscale(1) contrast(1.34) brightness(.5);
 }
 
@@ -145,7 +145,7 @@ section[id],header[id]{scroll-margin-top:96px}
   font-family:'Archivo Black',Impact,sans-serif;
   text-transform:uppercase;
   letter-spacing:-.035em;
-  line-height:.86;
+  line-height:.95;   /* .86 volt: a magyar ekezetek (I, O, E, U) osszeertek az elozo sorral */
   font-weight:400;
 }
 /* 320px-en a 44px-es alsó határ mellett a HANGYABOLY kilógott a képernyőről */
@@ -188,6 +188,7 @@ h3.display{font-size:clamp(20px,2.3vw,30px);letter-spacing:-.02em;line-height:1.
   display:flex;align-items:center;justify-content:space-between;
   padding:20px var(--pad);
   font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;
+  view-transition-name:ant-nav;   /* fix elem: sajat pillanatkep, kulonben elcsuszik az atmenetben */
   transition:padding .35s var(--ez);
 }
 .nav::before{
@@ -242,6 +243,7 @@ h3.display{font-size:clamp(20px,2.3vw,30px);letter-spacing:-.02em;line-height:1.
 
 /* hordozó-kapcsoló — a site egyik fő attrakciója, tehát legyen látható */
 .swap{
+  view-transition-name:ant-swap;   /* mobilon fix elem: sajat pillanatkep kell */
   display:flex;border:2px solid var(--ink);flex:none;
   box-shadow:4px 4px 0 var(--ink);
   transition:border-color var(--dur) var(--ez),box-shadow var(--dur) var(--ez),transform .25s var(--ez);
@@ -432,19 +434,23 @@ h3.display{font-size:clamp(20px,2.3vw,30px);letter-spacing:-.02em;line-height:1.
 .evt__tag{justify-self:end;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;border:1.5px solid var(--hair);padding:6px 11px;color:var(--ink-soft);transition:border-color var(--dur) var(--ez),color var(--dur) var(--ez)}
 
 /* ---- GALÉRIA ------------------------------------------------------------ */
-.gal{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(10px,1.4vw,20px)}
-.gal figure{position:relative;overflow:hidden;background:var(--bg-deep)}
+.gal{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,1.8vw,26px)}
+.gal figure{display:flex;flex-direction:column}
+.gal__ph{overflow:hidden;background:var(--bg-deep)}
 .gal img{width:100%;height:100%;object-fit:cover;filter:var(--photo-filter);transition:filter var(--dur) var(--ez),transform 1.3s var(--ez)}
-.gal figure:hover img{transform:scale(1.05)}
+.gal figure:hover img{transform:scale(1.04)}
+/* Archivum-jelolés a kep ALATT: sorszam + targyszeru megnevezes.
+   A kepre ultetett reklamszoveg-felirat gagyi volt. */
 .gal figcaption{
-  position:absolute;left:0;bottom:0;right:0;padding:14px 16px;
-  font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#F4F1E8;
-  background:linear-gradient(0deg,rgba(10,10,10,.86),rgba(10,10,10,0));
+  display:flex;align-items:baseline;gap:12px;padding-top:12px;
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;
+  color:var(--ink-soft);transition:color var(--dur) var(--ez);
 }
-.gal .g1{grid-column:span 7;aspect-ratio:16/10}
-.gal .g2{grid-column:span 5;aspect-ratio:4/5}
-.gal .g3{grid-column:span 5;aspect-ratio:16/11}
-.gal .g4{grid-column:span 7;aspect-ratio:16/9}
+.gal figcaption b{color:var(--y-text);font-weight:700;transition:color var(--dur) var(--ez)}
+.gal .g1{grid-column:span 7}  .gal .g1 .gal__ph{aspect-ratio:16/10}
+.gal .g2{grid-column:span 5}  .gal .g2 .gal__ph{aspect-ratio:4/5}
+.gal .g3{grid-column:span 5}  .gal .g3 .gal__ph{aspect-ratio:16/11}
+.gal .g4{grid-column:span 7}  .gal .g4 .gal__ph{aspect-ratio:16/9}
 
 /* ---- NYITVATARTÁS — a számok mint motívum ------------------------------- */
 .hours{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,80px);align-items:start}
@@ -608,7 +614,10 @@ h3.display{font-size:clamp(20px,2.3vw,30px);letter-spacing:-.02em;line-height:1.
   .swap{
     position:fixed;z-index:850;
     left:50%;transform:translateX(-50%);
-    bottom:calc(16px + env(safe-area-inset-bottom,0px));
+    /* FONTOS: felulrol horgonyozva, 100svh-val. A `bottom`-hoz kotott fix elem
+       a mobilbongeszok eltuno-visszatero cimsoraval egyutt ugral gorgetes
+       kozben; az svh viszont allando ertek, igy a gomb meg sem rezdul. */
+    top:calc(100svh - 78px - env(safe-area-inset-bottom,0px));
     background:var(--bg);
     box-shadow:4px 4px 0 var(--ink),0 10px 34px rgba(0,0,0,.34);
   }
