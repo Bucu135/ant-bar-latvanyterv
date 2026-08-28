@@ -124,7 +124,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var out = form.querySelector('[data-formmsg]');
-      if (out) out.textContent = 'Köszönjük — hamarosan válaszolunk.';
+      if (out) out.textContent = 'Bemutató oldal — az űrlap az éles verzióban továbbítja az üzenetet.';
       form.reset();
     });
   }
