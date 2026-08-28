@@ -29,32 +29,43 @@
     }
   }
 
-  /* A váltást a böngésző keveri át pillanatképként — így egyetlen
-     GPU-műveletbe fér bele az egész oldal, stílus-újraszámolás nélkül.
-
-     FONTOS: amíg egy átmenet fut, a gomb le van tiltva. Ha ugyanis
-     újat indítanánk, a böngésző MEGSZAKÍTJA a futót, és a megszakítás
-     egy villanásként látszik — pont ez volt a gyors oda-vissza váltás hibája. */
+  /* HORDOZÓ-VÁLTÁS — determinisztikus, nem View Transition.
+     Egy teljes képernyős réteg úszik be a CÉL háttérszínével, alatta
+     lecserélődik a téma, majd a réteg elúszik. Egyetlen elem opacitása
+     mozog, semmi más — nincs pillanatkép, nincs mit elrontani. */
+  var BG = { day: '#E8E1CE', night: '#0A0A0A' };
   var running = false;
+  var dip = null;
+
+  function getDip() {
+    if (!dip) {
+      dip = document.createElement('div');
+      dip.className = 'themedip';
+      dip.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(dip);
+    }
+    return dip;
+  }
 
   function apply(night, remember, animate) {
-    if (!(animate && !reduce && document.startViewTransition)) {
-      commit(night, remember);
-      return;
-    }
+    if (!animate || reduce) { commit(night, remember); return; }
     if (running) return;
     running = true;
 
-    var swaps = document.querySelectorAll('.swap');
-    for (var i = 0; i < swaps.length; i++) swaps[i].classList.add('is-busy');
+    var el = getDip();
+    el.style.background = night ? BG.night : BG.day;
 
-    var vt = document.startViewTransition(function () { commit(night, remember); });
-    vt.finished.then(release, release);
-
-    function release() {
-      running = false;
-      for (var j = 0; j < swaps.length; j++) swaps[j].classList.remove('is-busy');
-    }
+    // beúsztatás
+    requestAnimationFrame(function () {
+      el.classList.add('is-in');
+      setTimeout(function () {
+        commit(night, remember);            // téma csere a takarás alatt
+        setTimeout(function () {
+          el.classList.remove('is-in');     // kiúsztatás
+          setTimeout(function () { running = false; }, 260);
+        }, 60);
+      }, 250);
+    });
   }
 
   var stored = null;

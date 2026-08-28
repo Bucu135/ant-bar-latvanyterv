@@ -26,13 +26,16 @@
 @property --grain       { syntax:'<number>'; inherits:true; initial-value:.085 }
 
 /* ---- HORDOZÓ-VÁLTÁS ------------------------------------------------------
-   A teljes oldalt a böngésző keveri át pillanatképként, GPU-n.
-   Ez fedi a gradienseket, szűrőket és a fotó-cserét is — egyben. */
-::view-transition-old(root),
-::view-transition-new(root){
-  animation-duration:.45s;   /* rovidebb: gyors oda-vissza valtasnal kevesebb kattintas vesz el */
-  animation-timing-function:cubic-bezier(.4,0,.2,1);
+   NEM View Transition. Az a böngésző saját pillanatkép-mechanizmusa: a fix
+   elemeket és a szemcse-réteget kiszámíthatatlanul kezelte, és maradt benne
+   villanás. Helyette egy teljes képernyős réteg úszik be a CÉL háttérszínével,
+   alatta lecserélődik a téma, majd a réteg lefele elúszik. Egyetlen elem
+   opacitása mozog, semmi más — ez fizikailag nem tud villogni. */
+.themedip{
+  position:fixed;inset:0;z-index:1100;pointer-events:none;
+  opacity:0;transition:opacity .24s linear;
 }
+.themedip.is-in{opacity:1}
 
 /* ---- ALAP --------------------------------------------------------------- */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -188,7 +191,6 @@ h3.display{font-size:clamp(20px,2.3vw,30px);letter-spacing:-.02em;line-height:1.
   display:flex;align-items:center;justify-content:space-between;
   padding:20px var(--pad);
   font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;
-  view-transition-name:ant-nav;   /* fix elem: sajat pillanatkep, kulonben elcsuszik az atmenetben */
   transition:padding .35s var(--ez);
 }
 .nav::before{
@@ -243,7 +245,6 @@ h3.display{font-size:clamp(20px,2.3vw,30px);letter-spacing:-.02em;line-height:1.
 
 /* hordozó-kapcsoló — a site egyik fő attrakciója, tehát legyen látható */
 .swap{
-  view-transition-name:ant-swap;   /* mobilon fix elem: sajat pillanatkep kell */
   display:flex;border:2px solid var(--ink);flex:none;
   box-shadow:4px 4px 0 var(--ink);
   transition:border-color var(--dur) var(--ez),box-shadow var(--dur) var(--ez),transform .25s var(--ez);
@@ -264,8 +265,6 @@ h3.display{font-size:clamp(20px,2.3vw,30px);letter-spacing:-.02em;line-height:1.
 .swap button:hover{color:var(--ink)}
 .swap button + button{border-left:2px solid var(--ink);transition:border-color var(--dur) var(--ez)}
 .swap button[aria-pressed="true"]{background:var(--y);color:#14120D}
-/* amig fut az atmenet, nem lehet ujat inditani (a megszakitas villan) */
-.swap.is-busy{pointer-events:none}
 .is-night .swap button[aria-pressed="true"]{box-shadow:inset 0 0 22px rgba(255,208,31,.55)}
 
 
