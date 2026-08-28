@@ -30,12 +30,30 @@
   }
 
   /* A váltást a böngésző keveri át pillanatképként — így egyetlen
-     GPU-műveletbe fér bele az egész oldal, stílus-újraszámolás nélkül. */
+     GPU-műveletbe fér bele az egész oldal, stílus-újraszámolás nélkül.
+
+     FONTOS: amíg egy átmenet fut, a gomb le van tiltva. Ha ugyanis
+     újat indítanánk, a böngésző MEGSZAKÍTJA a futót, és a megszakítás
+     egy villanásként látszik — pont ez volt a gyors oda-vissza váltás hibája. */
+  var running = false;
+
   function apply(night, remember, animate) {
-    if (animate && !reduce && document.startViewTransition) {
-      document.startViewTransition(function () { commit(night, remember); });
-    } else {
+    if (!(animate && !reduce && document.startViewTransition)) {
       commit(night, remember);
+      return;
+    }
+    if (running) return;
+    running = true;
+
+    var swaps = document.querySelectorAll('.swap');
+    for (var i = 0; i < swaps.length; i++) swaps[i].classList.add('is-busy');
+
+    var vt = document.startViewTransition(function () { commit(night, remember); });
+    vt.finished.then(release, release);
+
+    function release() {
+      running = false;
+      for (var j = 0; j < swaps.length; j++) swaps[j].classList.remove('is-busy');
     }
   }
 
