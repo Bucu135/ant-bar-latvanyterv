@@ -36,7 +36,7 @@ html{
   --bg:#E8E1CE;
   --bg-deep:#DDD4BC;
   --ink:#14120D;
-  --ink-soft:#4B463A;
+  --ink-soft:#3B362D;   /* sotetebb: a #4B463A gyenge volt a nappali papiron */
   --hair:rgba(20,18,13,.22);
 
 
@@ -285,11 +285,11 @@ h3.display{font-size:clamp(20px,2.3vw,30px);letter-spacing:-.02em;line-height:1.
   transition:background-color var(--dur) var(--ez);
   -webkit-mask-image:
     linear-gradient(180deg,#000 0%,transparent 22%),
-    linear-gradient(90deg,#000 0%,#000 8%,transparent 38%),
+    linear-gradient(90deg,#000 0%,#000 12%,transparent 48%),
     linear-gradient(0deg,#000 0%,transparent 12%);
   mask-image:
     linear-gradient(180deg,#000 0%,transparent 22%),
-    linear-gradient(90deg,#000 0%,#000 8%,transparent 38%),
+    linear-gradient(90deg,#000 0%,#000 12%,transparent 48%),
     linear-gradient(0deg,#000 0%,transparent 12%);
   -webkit-mask-size:100% 100%; mask-size:100% 100%;
   -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
@@ -474,6 +474,21 @@ h3.display{font-size:clamp(20px,2.3vw,30px);letter-spacing:-.02em;line-height:1.
 .contact__k{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);transition:color var(--dur) var(--ez)}
 .contact__v{font-size:16px}
 .contact__v a:hover{color:var(--y-text)}
+/* hivasgomb a telefonszam mellett */
+.contact__v--call{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.callbtn{
+  display:inline-flex;align-items:center;gap:9px;flex:none;
+  background:var(--y);color:#14120D;
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;
+  padding:10px 17px;box-shadow:3px 3px 0 var(--btn-ink);
+  transition:transform .3s var(--ez),box-shadow .3s var(--ez);
+}
+.callbtn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--btn-ink);color:#14120D}
+.callbtn svg{display:block;flex:none}
+@media (max-width:620px){
+  .contact__v--call{gap:14px}
+  .callbtn{padding:12px 18px;font-size:11.5px}
+}
 .map{margin-top:26px;border:2px solid var(--ink);aspect-ratio:16/9;overflow:hidden;transition:border-color var(--dur) var(--ez)}
 .map iframe{width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.05)}
 .is-night .map iframe{filter:grayscale(1) invert(.92) contrast(.9)}
@@ -634,6 +649,9 @@ h3.display{font-size:clamp(20px,2.3vw,30px);letter-spacing:-.02em;line-height:1.
   .cols,.hours,.contact,.duo{grid-template-columns:1fr}
   .duo__pane + .duo__pane{border-left:0;border-top:2px solid var(--ink)}
   .hero__photo{width:100%;opacity:.42}
+  /* nappal a vilagos foto alatt a sotet szoveg elveszett - halkabbra vesszuk;
+     ejjel a vilagos szoveg sotet fotot kap, ott maradhat erosebb */
+  html:not(.is-night) .hero__photo{opacity:.2}
   .hero__stamp{display:none}
   .gal .g1,.gal .g2,.gal .g3,.gal .g4{grid-column:span 12}
   .ticker__in{flex-wrap:wrap;gap:16px 0}
