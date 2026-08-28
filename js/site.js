@@ -71,24 +71,36 @@
     if (days.indexOf(String(today)) > -1) rows[r].setAttribute('data-now', '1');
   }
 
-  /* ---- MOBIL MENÜ ------------------------------------------------------ */
+  /* ---- MOBIL MENÜ ------------------------------------------------------
+     A megjelenést teljes egészében a CSS viszi (panel beúszás + lépcsőzetes
+     tételek + hamburger→X), itt csak az állapotot kapcsolgatjuk. */
   var burger = document.querySelector('.nav__burger');
-  var menu = document.querySelector('.nav__menu');
+  var menu   = document.querySelector('.nav__menu');
+  var scrim  = document.querySelector('.nav-scrim');
+
   if (burger && menu) {
+    var setMenu = function (open) {
+      menu.classList.toggle('is-open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      if (scrim) scrim.classList.toggle('is-on', open);
+    };
+
     burger.addEventListener('click', function () {
-      var open = menu.style.display === 'flex';
-      menu.style.display = open ? '' : 'flex';
-      if (!open) {
-        menu.style.position = 'fixed';
-        menu.style.inset = '76px var(--pad) auto';
-        menu.style.flexDirection = 'column';
-        menu.style.gap = '18px';
-        menu.style.background = 'var(--bg)';
-        menu.style.padding = '24px';
-        menu.style.border = '2px solid var(--ink)';
-      }
-      burger.textContent = open ? 'Menü' : 'Bezár';
+      setMenu(!menu.classList.contains('is-open'));
     });
+
+    // fátyolra koppintva, linkre koppintva és Escape-re is záródik
+    if (scrim) scrim.addEventListener('click', function () { setMenu(false); });
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setMenu(false);
+    });
+    // ha az ablak desktop-szélességre nő, ne maradjon nyitva az állapot
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 900) setMenu(false);
+    }, { passive: true });
   }
 
   /* ---- PROGRAM-SZŰRŐ (program.html) ------------------------------------ */

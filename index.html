@@ -40,6 +40,7 @@
 
 </head>
 <body>
+<div class="nav-scrim" aria-hidden="true"></div>
 
 <!-- ============================ LOADER ============================ -->
 <div class="loader">
@@ -57,7 +58,7 @@
     <span data-i18n="nav.brand">ANTderGROUND</span>
   </a>
   <div class="nav__right">
-    <ul class="nav__menu">
+    <ul class="nav__menu" id="fomenu">
       <li><a href="program.html" data-i18n="nav.program">Program</a></li>
       <li><a href="#hely" data-i18n="nav.place">A hely</a></li>
       <li><a href="#nyitva" data-i18n="nav.hours">Nyitvatartás</a></li>
@@ -67,7 +68,7 @@
       <button type="button" data-swap="day"   aria-pressed="true"  data-i18n="swap.day">Nappal</button>
       <button type="button" data-swap="night" aria-pressed="false" data-i18n="swap.night">Éjjel</button>
     </div>
-    <button class="nav__burger" type="button">Menü</button>
+    <button class="nav__burger" type="button" aria-label="Menü" aria-expanded="false" aria-controls="fomenu"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
