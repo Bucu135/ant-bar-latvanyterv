@@ -16,26 +16,11 @@
 @property --ink         { syntax:'<color>';  inherits:true; initial-value:#14120D }
 @property --ink-soft    { syntax:'<color>';  inherits:true; initial-value:#4B463A }
 @property --hair        { syntax:'<color>';  inherits:true; initial-value:rgba(20,18,13,.22) }
-@property --tape-a      { syntax:'<color>';  inherits:true; initial-value:#F2B705 }
-@property --tape-b      { syntax:'<color>';  inherits:true; initial-value:#14120D }
-@property --tint        { syntax:'<color>';  inherits:true; initial-value:rgba(232,225,206,.22) }
 @property --stamp       { syntax:'<color>';  inherits:true; initial-value:rgba(20,18,13,.75) }
 @property --logo-border { syntax:'<color>';  inherits:true; initial-value:#14120D }
 @property --glow        { syntax:'<color>';  inherits:true; initial-value:rgba(255,208,31,0) }
 @property --btn-ink     { syntax:'<color>';  inherits:true; initial-value:#14120D }
 @property --grain       { syntax:'<number>'; inherits:true; initial-value:.085 }
-
-/* ---- HORDOZÓ-VÁLTÁS ------------------------------------------------------
-   NEM View Transition. Az a böngésző saját pillanatkép-mechanizmusa: a fix
-   elemeket és a szemcse-réteget kiszámíthatatlanul kezelte, és maradt benne
-   villanás. Helyette egy teljes képernyős réteg úszik be a CÉL háttérszínével,
-   alatta lecserélődik a téma, majd a réteg lefele elúszik. Egyetlen elem
-   opacitása mozog, semmi más — ez fizikailag nem tud villogni. */
-.themedip{
-  position:fixed;inset:0;z-index:1100;pointer-events:none;
-  opacity:0;transition:opacity .24s linear;
-}
-.themedip.is-in{opacity:1}
 
 /* ---- ALAP --------------------------------------------------------------- */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -53,9 +38,8 @@ html{
   --ink:#14120D;
   --ink-soft:#4B463A;
   --hair:rgba(20,18,13,.22);
-  --tape-a:#F2B705;
-  --tape-b:#14120D;
-  --tint:rgba(232,225,206,.22);
+
+
   --stamp:rgba(20,18,13,.75);
   --logo-border:#14120D;
   --glow:rgba(255,208,31,0);
@@ -63,12 +47,8 @@ html{
   --grain:.095;
   --photo-filter:grayscale(1) contrast(1.62) brightness(1.06);
 
-  /* A hordozó-váltást a View Transition API keveri (lásd lentebb), NEM
-     elemenkénti CSS-transition. 13 regisztrált szín animálása az egész
-     dokumentum stílusát újraszámoltatta minden képkockán — ez volt a lag.
-     A --dur:0s így minden téma-kötött átmenetet azonnalivá tesz,
-     a hover-effektek viszont (explicit .3s/.4s) érintetlenül maradnak. */
-  --dur:0s;
+  /* Hordozo-valtas: egyetlen idozites es gorbe minden atmenetre. */
+  --dur:.5s;
   --ez:cubic-bezier(.4,0,.2,1);
 
   /* rács */
@@ -90,9 +70,8 @@ html.is-night{
   --ink:#F4F1E8;
   --ink-soft:#B0AB9E;
   --hair:rgba(244,241,232,.18);
-  --tape-a:#FFD01F;
-  --tape-b:#0A0A0A;
-  --tint:rgba(242,183,5,.17);
+
+
   --stamp:rgba(255,208,31,.85);
   --logo-border:rgba(244,241,232,0);
   --glow:rgba(255,208,31,.42);
@@ -110,15 +89,11 @@ body{
   -webkit-font-smoothing:antialiased;
   overflow-x:clip;
 
-  transition:
-    --bg var(--dur) var(--ez),        --bg-deep var(--dur) var(--ez),
-    --ink var(--dur) var(--ez),       --ink-soft var(--dur) var(--ez),
-    --hair var(--dur) var(--ez),      --tape-a var(--dur) var(--ez),
-    --tape-b var(--dur) var(--ez),    --tint var(--dur) var(--ez),
-    --stamp var(--dur) var(--ez),     --logo-border var(--dur) var(--ez),
-    --glow var(--dur) var(--ez),      --btn-ink var(--dur) var(--ez),
-    --grain var(--dur) var(--ez),
-    background-color var(--dur) var(--ez), color var(--dur) var(--ez);
+  /* CSAK a konkret tulajdonsagokat usztatjuk. A regisztralt valtozok
+     animalasa az EGESZ dokumentum stilusat ujraszamoltatta minden
+     kepkockan - ez volt a lag. A valtozok most azonnal atbillennek,
+     a beloluk szamolt background-color / color viszont simán interpolal. */
+  transition:background-color var(--dur) var(--ez),color var(--dur) var(--ez);
 }
 
 /* xerox-szemcse — EGY réteg, mix-blend-mode NÉLKÜL.
@@ -169,9 +144,10 @@ h3.display{font-size:clamp(20px,2.3vw,30px);letter-spacing:-.02em;line-height:1.
 .num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 
 /* ---- JELZŐSZALAG -------------------------------------------------------- */
-.tape{
+.tape{  /* a szalag szinei mindket hordozon azonosak: a csikos gradienst
+         a CSS nem tudja usztatni, igy nem is kell neki */
   position:relative;height:38px;overflow:hidden;
-  background:repeating-linear-gradient(-45deg,var(--tape-a) 0 22px,var(--tape-b) 22px 44px);
+  background:repeating-linear-gradient(-45deg,#F2B705 0 22px,#14120D 22px 44px);
   box-shadow:0 0 26px var(--glow);
 }
 .tape--tilt{transform:rotate(-1.8deg);width:112%;margin-left:-6%}
@@ -179,7 +155,7 @@ h3.display{font-size:clamp(20px,2.3vw,30px);letter-spacing:-.02em;line-height:1.
 .tape__run{
   position:absolute;inset:0;display:flex;align-items:center;gap:56px;white-space:nowrap;
   font-size:11.5px;letter-spacing:.32em;font-weight:700;text-transform:uppercase;
-  color:var(--tape-b);will-change:transform;
+  color:#14120D;will-change:transform;
 }
 
 /* ---- FEJLÉC — lebeg, nincs sáv és nincs záróvonal -----------------------
@@ -196,8 +172,12 @@ h3.display{font-size:clamp(20px,2.3vw,30px);letter-spacing:-.02em;line-height:1.
 .nav::before{
   content:'';position:absolute;left:0;right:0;top:0;bottom:-40px;z-index:-1;
   pointer-events:none;opacity:0;
-  background:linear-gradient(180deg,var(--bg) 0%,var(--bg) 52%,rgba(0,0,0,0) 100%);
-  transition:opacity .4s var(--ez);
+  background-color:var(--bg);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 52%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 52%,transparent 100%);
+  -webkit-mask-size:100% 100%; mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+  transition:opacity .4s var(--ez),background-color var(--dur) var(--ez);
 }
 .nav.is-stuck::before{opacity:1}
 .nav.is-stuck{padding-block:14px}
@@ -300,11 +280,19 @@ h3.display{font-size:clamp(20px,2.3vw,30px);letter-spacing:-.02em;line-height:1.
 /* a kép élei beleolvadnak a hordozóba — nincs látható elválasztó vonal sehol */
 .hero__photo::after{
   content:'';position:absolute;inset:0;z-index:2;
-  background:
-    linear-gradient(180deg,var(--bg) 0%,rgba(0,0,0,0) 22%),
-    linear-gradient(90deg,var(--bg) 0%,var(--bg) 8%,rgba(0,0,0,0) 38%),
-    linear-gradient(0deg,var(--bg) 0%,rgba(0,0,0,0) 12%),
-    var(--tint);
+  /* Tömör szín + ÁLLANDÓ maszk — lásd a phead-nél. */
+  background-color:var(--bg);
+  transition:background-color var(--dur) var(--ez);
+  -webkit-mask-image:
+    linear-gradient(180deg,#000 0%,transparent 22%),
+    linear-gradient(90deg,#000 0%,#000 8%,transparent 38%),
+    linear-gradient(0deg,#000 0%,transparent 12%);
+  mask-image:
+    linear-gradient(180deg,#000 0%,transparent 22%),
+    linear-gradient(90deg,#000 0%,#000 8%,transparent 38%),
+    linear-gradient(0deg,#000 0%,transparent 12%);
+  -webkit-mask-size:100% 100%; mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
 }
 .hero__tape{position:relative;z-index:3;flex:none;margin-top:clamp(86px,11vh,126px)}
 
@@ -404,7 +392,7 @@ h3.display{font-size:clamp(20px,2.3vw,30px);letter-spacing:-.02em;line-height:1.
 .duo__pane + .duo__pane{border-left:2px solid var(--ink);transition:border-color var(--dur) var(--ez)}
 .duo__shot{position:absolute;inset:0;background-size:cover;background-position:center;filter:var(--photo-filter);transition:filter var(--dur) var(--ez),transform 1.2s var(--ez)}
 .duo__pane:hover .duo__shot{transform:scale(1.04)}
-.duo__scrim{position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 4%,rgba(0,0,0,0) 62%),var(--tint)}
+.duo__scrim{position:absolute;inset:0;background-color:var(--bg);transition:background-color var(--dur) var(--ez);-webkit-mask-image:linear-gradient(0deg,#000 4%,transparent 62%);mask-image:linear-gradient(0deg,#000 4%,transparent 62%);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 .duo__c{position:relative;z-index:2}
 .duo__time{font-family:'Archivo Black',Impact,sans-serif;font-size:clamp(30px,3.6vw,50px);letter-spacing:-.04em;color:var(--y);font-variant-numeric:tabular-nums}
 .duo__t{margin-top:10px;font-size:clamp(19px,2vw,26px);font-family:'Archivo Black',Impact,sans-serif;text-transform:uppercase;letter-spacing:-.02em;line-height:1.05}
@@ -507,11 +495,21 @@ h3.display{font-size:clamp(20px,2.3vw,30px);letter-spacing:-.02em;line-height:1.
 .phead__photo .shot{position:absolute;inset:0;background-size:cover;background-position:center 38%;filter:var(--photo-filter);transition:filter var(--dur) var(--ez)}
 .phead__photo::after{
   content:'';position:absolute;inset:0;
-  background:
-    linear-gradient(180deg,var(--bg) 0%,rgba(0,0,0,0) 26%),
-    linear-gradient(90deg,var(--bg) 0%,rgba(0,0,0,0) 30%),
-    linear-gradient(0deg,var(--bg) 2%,rgba(0,0,0,0) 40%),
-    var(--tint);
+  /* Tömör szín + ÁLLANDÓ maszk. A CSS a színátmeneteket nem tudja
+     interpolálni, a background-color-t viszont igen — így a hordozó-váltás
+     valódi keresztúsztatás lesz, nem átvágás. */
+  background-color:var(--bg);
+  transition:background-color var(--dur) var(--ez);
+  -webkit-mask-image:
+    linear-gradient(180deg,#000 0%,transparent 26%),
+    linear-gradient(90deg,#000 0%,transparent 30%),
+    linear-gradient(0deg,#000 2%,transparent 40%);
+  mask-image:
+    linear-gradient(180deg,#000 0%,transparent 26%),
+    linear-gradient(90deg,#000 0%,transparent 30%),
+    linear-gradient(0deg,#000 2%,transparent 40%);
+  -webkit-mask-size:100% 100%; mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
 }
 .phead__in{position:relative;z-index:2}
 
@@ -619,7 +617,7 @@ h3.display{font-size:clamp(20px,2.3vw,30px);letter-spacing:-.02em;line-height:1.
        A fix elem enelkul a fo szalon rajzolodik ujra minden gorgetett
        kepkockan, ettol "pattog". A translate3d + will-change kiemeli a GPU-ra,
        igy a bongeszo a viewporttal egyutt mozgatja, ujrarajzolas nelkul. */
-    bottom:max(16px, env(safe-area-inset-bottom, 16px));
+    bottom:max(28px, calc(env(safe-area-inset-bottom, 0px) + 20px));
     transform:translate3d(-50%,0,0);
     will-change:transform;
     backface-visibility:hidden;
@@ -627,8 +625,10 @@ h3.display{font-size:clamp(20px,2.3vw,30px);letter-spacing:-.02em;line-height:1.
     box-shadow:4px 4px 0 var(--ink),0 10px 34px rgba(0,0,0,.34);
   }
   .swap:hover{transform:translate3d(-50%,0,0)}   /* a középre-igazítás marad */
-  .swap button{padding:13px 20px;font-size:11.5px}
-  .foot{padding-bottom:110px}                       /* ne takarja a lábléc végét */
+  .swap button{padding:16px 24px;font-size:12.5px}
+  .swap button::before{width:10px;height:10px}
+  .btn{padding:17px 30px;font-size:12.5px}
+  .foot{padding-bottom:130px}                       /* ne takarja a lábléc végét */
 
   body{font-size:16px}
   .cols,.hours,.contact,.duo{grid-template-columns:1fr}
@@ -646,7 +646,8 @@ h3.display{font-size:clamp(20px,2.3vw,30px);letter-spacing:-.02em;line-height:1.
   .nav{padding-inline:16px;gap:10px}
   .hero__state{font-size:10px;letter-spacing:.16em;gap:9px}
   .nav__right{gap:12px}
-  .swap button{padding:12px 16px;font-size:11px;gap:7px;letter-spacing:.12em}
+  .swap button{padding:15px 19px;font-size:11.5px;gap:8px;letter-spacing:.12em}
+  .btn{padding:16px 24px;font-size:12px}
   .stats{grid-template-columns:1fr}
   .evt__row{grid-template-columns:1fr;gap:8px;align-items:start}
   .evt__date{order:-1}

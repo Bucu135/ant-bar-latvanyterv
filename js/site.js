@@ -16,7 +16,6 @@
     return (h >= 18 || h < 7);
   }
 
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function commit(night, remember) {
     root.classList.toggle('is-night', night);
@@ -29,53 +28,23 @@
     }
   }
 
-  /* HORDOZÓ-VÁLTÁS — determinisztikus, nem View Transition.
-     Egy teljes képernyős réteg úszik be a CÉL háttérszínével, alatta
-     lecserélődik a téma, majd a réteg elúszik. Egyetlen elem opacitása
-     mozog, semmi más — nincs pillanatkép, nincs mit elrontani. */
-  var BG = { day: '#E8E1CE', night: '#0A0A0A' };
-  var running = false;
-  var dip = null;
-
-  function getDip() {
-    if (!dip) {
-      dip = document.createElement('div');
-      dip.className = 'themedip';
-      dip.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(dip);
-    }
-    return dip;
-  }
-
-  function apply(night, remember, animate) {
-    if (!animate || reduce) { commit(night, remember); return; }
-    if (running) return;
-    running = true;
-
-    var el = getDip();
-    el.style.background = night ? BG.night : BG.day;
-
-    // beúsztatás
-    requestAnimationFrame(function () {
-      el.classList.add('is-in');
-      setTimeout(function () {
-        commit(night, remember);            // téma csere a takarás alatt
-        setTimeout(function () {
-          el.classList.remove('is-in');     // kiúsztatás
-          setTimeout(function () { running = false; }, 260);
-        }, 60);
-      }, 250);
-    });
+  /* HORDOZÓ-VÁLTÁS — valódi keresztúsztatás, CSS-transitionökkel.
+     A változók azonnal átbillennek, a belőlük számolt background-color,
+     color, border-color és filter viszont simán interpolál. A fátylak
+     tömör szín + állandó maszk párosra épülnek, ezért ők is úsznak.
+     Nincs takaróréteg, nincs pillanatkép — nincs mit elrontani. */
+  function apply(night, remember) {
+    commit(night, remember);
   }
 
   var stored = null;
   try { stored = localStorage.getItem(KEY); } catch (e) {}
-  apply(stored ? stored === 'night' : clockSaysNight(), false, false);
+  apply(stored ? stored === "night" : clockSaysNight(), false);
 
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-swap]');
     if (!b) return;
-    apply(b.dataset.swap === 'night', true, true);
+    apply(b.dataset.swap === 'night', true);
   });
 
   /* ---- FEJLÉC-FÁTYOL ---------------------------------------------------
